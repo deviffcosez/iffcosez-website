@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 };
 
 // Photos come from the admin Media Library (Supabase Storage): upload them
-// there with the type "Gallery photo". The alt text is the caption. Newest uploads
-// show first (the order number is ignored here).
+// there with the type "Gallery photo". The alt text is the caption. A higher order
+// number shows first; new uploads get the next number automatically.
 export default async function Gallery() {
   const { data } = await getPublicMediaList({ apiKey: FIRST_PARTY_API_KEY, tag: GALLERY_TAG, pageSize: 200 });
   const photos = [...data]
     .filter((photo) => photo.mime_type?.startsWith("image/") ?? true)
-    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+    .sort((a, b) => (b.sort_order ?? -Infinity) - (a.sort_order ?? -Infinity) || b.created_at.localeCompare(a.created_at));
 
   return (
     <>

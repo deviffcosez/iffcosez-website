@@ -347,7 +347,7 @@ export function MediaUploadDialog({
                 : 'Private logos are not shown on the home page — choose Public to show it.'
               : isGallery
                 ? isPublic
-                  ? 'Shown on the Media page (Image Gallery). The caption is the alt text; a lower order shows first.'
+                  ? 'Shown on the Media page (Image Gallery). The caption is the alt text; a higher order shows first.'
                   : 'Private photos are not shown on the Media page — choose Public to show it.'
               : isPublic
                 ? 'Public files can be used on this site and fetched by other sites through the Media API.'
@@ -400,8 +400,8 @@ export function MediaUploadDialog({
                       step={1}
                       value={sortOrder}
                       onChange={(e) => setSortOrder(e.target.value)}
-                      placeholder="Last"
-                      title="Lower shows first; blank goes last"
+                      placeholder="Auto"
+                      title="Higher shows first; blank = next after the current highest"
                       className={FIELD_CLASS}
                     />
                   </div>

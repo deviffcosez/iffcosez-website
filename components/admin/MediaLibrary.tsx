@@ -130,11 +130,11 @@ export function MediaLibrary({ initialMedia }: { initialMedia: MediaRow[] }) {
   }
 
   // Same order as fn_get_website_media (and the home page): sort order first,
-  // unnumbered items after, newest first — re-applied here so an edited
+  // unnumbered items after (higher number first), newest first — re-applied here so an edited
   // sort order moves the card straight away.
   const filtered = [...media].sort(
     (a, b) =>
-      (a.sort_order ?? Infinity) - (b.sort_order ?? Infinity) || b.created_at.localeCompare(a.created_at),
+      (b.sort_order ?? -Infinity) - (a.sort_order ?? -Infinity) || b.created_at.localeCompare(a.created_at),
   ).filter((m) => {
     if (typeFilter !== 'all' && getMediaType(m.tags) !== typeFilter) return false;
     if (!search.trim()) return true;
@@ -183,14 +183,14 @@ export function MediaLibrary({ initialMedia }: { initialMedia: MediaRow[] }) {
       {typeFilter === 'gallery' && (
         <p className="text-[11px] text-slate-500 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
           Public gallery photos appear on the Media page (Image Gallery). Put the caption in the alt text and an order
-          number (lower shows first).
+          number (higher shows first).
         </p>
       )}
 
       {typeFilter === 'company-logo' && (
         <p className="text-[11px] text-slate-500 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
           Public company logos appear in the &ldquo;Our Customers&rdquo; strip on the home page. Put the company name in
-          the alt text, an optional website link, and an order number (lower shows first). Transparent PNG or SVG
+          the alt text, an optional website link, and an order number (higher shows first). Transparent PNG or SVG
           files work best.
         </p>
       )}
@@ -293,8 +293,8 @@ export function MediaLibrary({ initialMedia }: { initialMedia: MediaRow[] }) {
                       type="number"
                       step={1}
                       placeholder="Order"
-                      aria-label="Sort order (lower shows first)"
-                      title="Sort order — lower shows first; blank goes last"
+                      aria-label="Sort order (higher shows first)"
+                      title="Sort order — higher shows first; blank goes last"
                       defaultValue={item.sort_order ?? ''}
                       onBlur={(e) => handleSortOrderBlur(item, e.target.value)}
                       className="w-14 shrink-0 px-1.5 py-1 rounded-md text-[10px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:border-primary-500"
