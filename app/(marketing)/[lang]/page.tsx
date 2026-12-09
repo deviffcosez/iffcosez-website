@@ -5,6 +5,7 @@ import PanelBanner from "@/components/PanelBanner";
 import StrategicLocation from "@/components/StrategicLocation";
 import ConnectivityLocation from "@/components/ConnectivityLocation";
 import CtaBand from "@/components/CtaBand";
+import YouTubeFacade from "@/components/YouTubeFacade";
 import { chairman, directors, managingDirector } from "@/lib/leadership";
 import { getPublicMediaList } from "@/lib/publicMedia";
 import { COMPANY_LOGO_TAG } from "@/lib/mediaTypes";
@@ -218,6 +219,16 @@ export default async function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="home-reference-section home-video" aria-labelledby="home-video-title">
+        <div className="container">
+          <div className="home-investment__intro">
+            <div className="home-reference__kicker">Highlights</div>
+            <h2 id="home-video-title">Hon&apos;ble Chief Minister&apos;s Visit to IKSEZ</h2>
+          </div>
+          <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister's Visit to IKSEZ" />
         </div>
       </section>
 
