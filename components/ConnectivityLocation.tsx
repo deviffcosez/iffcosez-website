@@ -41,8 +41,8 @@ const CONNECTIVITY_AND_AREA = [
     icon: Building2,
     facts: [
       { value: "1,899 acres", label: "Special Economic Zone (SEZ)", icon: Building2 },
-      { value: "877 acres", label: "Domestic Tariff Zone (DTZ)", icon: Building2 },
-      { value: "393 acres", label: "Green belt", icon: Trees },
+      { value: "877.23 acres", label: "Domestic Tariff Zone (DTZ)", icon: Building2 },
+      { value: "363 acres", label: "Green belt", icon: Trees },
     ],
   },
 ];
