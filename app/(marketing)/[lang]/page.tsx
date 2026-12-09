@@ -1,12 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Building2 } from "lucide-react";
 import PanelBanner from "@/components/PanelBanner";
 import StrategicLocation from "@/components/StrategicLocation";
 import ConnectivityLocation from "@/components/ConnectivityLocation";
 import CtaBand from "@/components/CtaBand";
-import YouTubeFacade from "@/components/YouTubeFacade";
+import HomeHighlights from "@/components/HomeHighlights";
 import { chairman, directors, managingDirector } from "@/lib/leadership";
 import { getPublicMediaList } from "@/lib/publicMedia";
 import { COMPANY_LOGO_TAG } from "@/lib/mediaTypes";
@@ -223,41 +222,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="home-reference-section home-video" aria-labelledby="home-video-title">
-        <div className="container">
-          <div className="home-investment__intro">
-            <div className="home-reference__kicker">Highlights</div>
-            <h2>Chairman, IFFCO Meets Hon&apos;ble Prime Minister Shri Narendra Modi</h2>
-            <p>
-              The Chairman of IFFCO met Hon&apos;ble Prime Minister Shri Narendra Modi in New Delhi.
-            </p>
-          </div>
-
-          <figure className="home-video__photo">
-            <Image
-              src="/images/chairman-with-pm-modi.jpeg"
-              alt="IFFCO Chairman in meeting with Hon'ble Prime Minister Shri Narendra Modi"
-              width={1280}
-              height={824}
-              sizes="(max-width: 900px) 100vw, 900px"
-            />
-          </figure>
-
-          <div className="home-investment__intro">
-            <div className="home-reference__kicker">Highlights</div>
-            <h2 id="home-video-title">
-              Hon&apos;ble Chief Minister of Andhra Pradesh Visits IKSEZ Stall
-            </h2>
-            <p>
-              Hon&apos;ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited
-              the IKSEZ Stall at the AP REIMAGING Public Finance Summit 2026 at Vijayawada on
-              02.12.2026 and 03.12.2026.
-            </p>
-          </div>
-
-          <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited IKSEZ Stall at AP REIMAGING Public Finance Summit 2026, Vijayawada" />
-        </div>
-      </section>
+      <HomeHighlights />
 
       <CtaBand />
     </>

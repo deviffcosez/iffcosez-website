@@ -18,6 +18,7 @@
       { "name": "Blogs", "route": "/admin/blogs", "icon": "FileText" },
       { "name": "News & Events", "route": "/admin/news-events", "icon": "Newspaper" },
       { "name": "Navigation & Pages", "route": "/admin/navigation", "icon": "Menu" },
+      { "name": "Highlights", "route": "/admin/highlights", "icon": "Sparkles" },
       { "name": "Testimonial", "route": "/admin/testimonials", "icon": "Quote" },
       { "name": "Leads", "route": "/admin/leads", "icon": "Users" },
       { "name": "Tickets", "route": "/admin/tickets", "icon": "LifeBuoy" },
