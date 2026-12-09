@@ -2011,3 +2011,15 @@
 .home-video__photo { margin: 0 auto 32px; max-width: 900px; }
 .home-video__photo img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.15); }
 .home-highlight + .home-highlight { margin-top: 56px; }
+
+/* Justified body copy: About Us and Tenants. Left-aligned on narrow screens, where justification leaves uneven gaps. */
+.about-page-about .home-about__copy p,
+.about-brief > .container > p,
+.about-brief .check-list li,
+.customer-opportunities__copy p { text-align: justify; text-justify: inter-word; }
+@media (max-width: 600px) {
+  .about-page-about .home-about__copy p,
+  .about-brief > .container > p,
+  .about-brief .check-list li,
+  .customer-opportunities__copy p { text-align: left; }
+}
