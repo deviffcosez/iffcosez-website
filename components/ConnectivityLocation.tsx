@@ -18,7 +18,7 @@ const CONNECTIVITY_AND_AREA = [
     title: "Rail",
     icon: TrainFront,
     facts: [{ value: "20 km", label: "From Nellore Railway Station", icon: TrainFront },
-      { value: "15 km", label: "Padugupadu Railway Station ( Cargo Point)", icon: TrainFront }
+      { value: "15 km", label: "From Padugupadu Railway Station ( Cargo Point)", icon: TrainFront }
     ],
   },
   {

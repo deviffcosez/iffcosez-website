@@ -129,7 +129,7 @@ export const leadershipPageProfiles: LeadershipPageProfile[] = [
   {
     name: "Mr. Balvinder Kumar",
     group: "board",
-    role: "Retired I.A.S.",
+    role: "IAS ( Retired)",
     image: "/images/leadership/balvinder-kumar.jpg",
   },
   // {
