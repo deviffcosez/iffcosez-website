@@ -227,6 +227,24 @@ export default async function Home() {
         <div className="container">
           <div className="home-investment__intro">
             <div className="home-reference__kicker">Highlights</div>
+            <h2>Chairman, IFFCO Meets Hon&apos;ble Prime Minister Shri Narendra Modi</h2>
+            <p>
+              The Chairman of IFFCO met Hon&apos;ble Prime Minister Shri Narendra Modi in New Delhi.
+            </p>
+          </div>
+
+          <figure className="home-video__photo">
+            <Image
+              src="/images/chairman-with-pm-modi.jpeg"
+              alt="IFFCO Chairman in meeting with Hon'ble Prime Minister Shri Narendra Modi"
+              width={1280}
+              height={824}
+              sizes="(max-width: 900px) 100vw, 900px"
+            />
+          </figure>
+
+          <div className="home-investment__intro">
+            <div className="home-reference__kicker">Highlights</div>
             <h2 id="home-video-title">
               Hon&apos;ble Chief Minister of Andhra Pradesh Visits IKSEZ Stall
             </h2>
@@ -236,15 +254,7 @@ export default async function Home() {
               02.12.2026 and 03.12.2026.
             </p>
           </div>
-          <figure className="home-video__photo">
-            <Image
-              src="/images/chairman-with-pm-modu.jpeg"
-              alt="IFFCO Chairman in meeting with Hon'ble Prime Minister Shri Narendra Modi"
-              width={1280}
-              height={824}
-              sizes="(max-width: 900px) 100vw, 900px"
-            />
-          </figure>
+
           <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited IKSEZ Stall at AP REIMAGING Public Finance Summit 2026, Vijayawada" />
         </div>
       </section>
