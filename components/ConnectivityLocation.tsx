@@ -27,7 +27,7 @@ const CONNECTIVITY_AND_AREA = [
     facts: [
       { value: "50 km", label: "From Krishnapatnam Port", icon: Ship },
       { value: "50 km", label: "From Ramayapatnam Port", icon: Ship },
-      { value: "200 km", label: "Chennai Port", icon: Ship },
+      { value: "200 km", label: "From Chennai Port", icon: Ship },
     ],
   },
   {

@@ -43,7 +43,7 @@ export default async function Home() {
           <div className="hero__grid">
             <div className="hero__content">
               <span className="hero__eyebrow">
-                <span className="dot"></span> A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area ( DTA)
+                <span className="dot"></span> A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area
               </span>
               <h1>Your Gateway to Industrial Excellence</h1>
               <p className="hero__text">

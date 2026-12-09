@@ -132,27 +132,27 @@ export const leadershipPageProfiles: LeadershipPageProfile[] = [
     role: "Retired I.A.S.",
     image: "/images/leadership/balvinder-kumar.jpg",
   },
-  {
-    name: "Dr. T. Sudhakar",
-    group: "management",
-    role: "Chief Executive Officer – IFFCO Kisan SEZ Limited",
-    image: "/images/leadership/t-sudhakar-2.jpg",
-    bio: "Dr. T. Sudhakar brings together a unique blend of academic excellence, technological expertise, business development experience and a deep-rooted passion for agriculture and nature. Holding a Doctorate in Statistics, he possesses a strong analytical foundation and a keen interest in applying data-driven thinking and strategic insights to organisational growth and development.",
-    sections: [
-      {
-        title: "Professional Journey",
-        paragraphs: [
-          "During his professional journey with Indian Farmers Fertiliser Cooperative Limited (IFFCO), he has gained valuable experience across diverse business functions. His earlier association with IFFCO's IT Services provided him with exposure to information technology, systems and digital transformation. Subsequently, his role in the Business Development Team of IFFCO Kisan Sanchar Limited further strengthened his experience in business strategy, market development, stakeholder engagement and exploring new business opportunities.",
-          "His professional journey reflects a combination of analytical thinking, technological understanding and entrepreneurial vision. As Chief Executive Officer of IFFCO Kisan SEZ Limited, he is focused on advancing the industrial development objectives of the organisation, strengthening investor engagement and creating opportunities for sustainable industrial growth.",
-        ],
-      },
-      {
-        title: "Vision",
-        paragraphs: [
-          "Beyond his professional commitments, Dr. Sudhakar has a keen passion for agronomy, agriculture and nature. His appreciation for the natural environment and interest in agricultural practices reflect his belief in the importance of balancing industrial progress with environmental sustainability.",
-          "Guided by the cooperative philosophy and institutional legacy of IFFCO, he aspires to contribute towards building a progressive industrial ecosystem that creates lasting value for investors, farmers, local communities and future generations.",
-        ],
-      },
-    ],
-  },
+  // {
+  //   name: "Dr. T. Sudhakar",
+  //   group: "management",
+  //   role: "Chief Executive Officer – IFFCO Kisan SEZ Limited",
+  //   image: "/images/leadership/t-sudhakar-2.jpg",
+  //   bio: "Dr. T. Sudhakar brings together a unique blend of academic excellence, technological expertise, business development experience and a deep-rooted passion for agriculture and nature. Holding a Doctorate in Statistics, he possesses a strong analytical foundation and a keen interest in applying data-driven thinking and strategic insights to organisational growth and development.",
+  //   sections: [
+  //     {
+  //       title: "Professional Journey",
+  //       paragraphs: [
+  //         "During his professional journey with Indian Farmers Fertiliser Cooperative Limited (IFFCO), he has gained valuable experience across diverse business functions. His earlier association with IFFCO's IT Services provided him with exposure to information technology, systems and digital transformation. Subsequently, his role in the Business Development Team of IFFCO Kisan Sanchar Limited further strengthened his experience in business strategy, market development, stakeholder engagement and exploring new business opportunities.",
+  //         "His professional journey reflects a combination of analytical thinking, technological understanding and entrepreneurial vision. As Chief Executive Officer of IFFCO Kisan SEZ Limited, he is focused on advancing the industrial development objectives of the organisation, strengthening investor engagement and creating opportunities for sustainable industrial growth.",
+  //       ],
+  //     },
+  //     {
+  //       title: "Vision",
+  //       paragraphs: [
+  //         "Beyond his professional commitments, Dr. Sudhakar has a keen passion for agronomy, agriculture and nature. His appreciation for the natural environment and interest in agricultural practices reflect his belief in the importance of balancing industrial progress with environmental sustainability.",
+  //         "Guided by the cooperative philosophy and institutional legacy of IFFCO, he aspires to contribute towards building a progressive industrial ecosystem that creates lasting value for investors, farmers, local communities and future generations.",
+  //       ],
+  //     },
+  //   ],
+  // },
 ];
