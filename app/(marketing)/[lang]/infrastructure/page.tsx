@@ -96,7 +96,7 @@ const INFRASTRUCTURE = [
     title: "Green Belt & Environmental Sustainability",
     icon: Trees,
     paragraphs: [
-      "Approximately 393 acres have been earmarked for green belt development within the Industrial Park.",
+      "Approximately 363 acres have been earmarked for green belt development within the Industrial Park.",
       "Plantation, green spaces and biodiversity conservation are intended to improve air quality, mitigate dust and noise, support local ecosystems and create a healthier environment for industries and communities.",
     ],
   },
@@ -139,7 +139,7 @@ export default function Industrial() {
             </div>
             <div className="stat">
               <Leaf className="infrastructure-stat__icon" aria-hidden="true" />
-              <div className="stat__value">393 acres</div>
+              <div className="stat__value">363 acres</div>
               <p className="stat__label">Earmarked for green belt</p>
             </div>
           </div>

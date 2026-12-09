@@ -64,13 +64,13 @@ export default function MasterPlan() {
           <div className="stats" data-reveal="">
             <div className="stat">
               <div className="stat__value">
-                <span data-count="1900">1,900</span>
+                <span data-count="1899">1,899</span>
               </div>
               <p className="stat__label">Acres of Multiproduct Special Economic Zone</p>
             </div>
             <div className="stat">
               <div className="stat__value">
-                <span data-count="877">877</span>
+                <span data-count="877.23">877.23</span>
               </div>
               <p className="stat__label">Acres of Domestic Tariff Area (DTA)</p>
             </div>

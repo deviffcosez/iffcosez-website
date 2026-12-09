@@ -30,7 +30,7 @@ export default function DtzPage() {
                 <h2>Infrastructure for domestic market industries</h2>
               </div>
               <p className="lead">
-                The 877-acre Domestic Tariff Zone provides ready infrastructure, reliable utilities and
+                The 877.23-acre Domestic Tariff Zone provides ready infrastructure, reliable utilities and
                 multimodal connectivity for businesses focused on India&apos;s growing food and agro-based
                 markets.
               </p>
@@ -54,7 +54,7 @@ export default function DtzPage() {
           <div className="stats" data-reveal="">
             <div className="stat">
               <div className="stat__value">
-                <span data-count="877">877</span>
+                <span data-count="877.23">877.23</span>
               </div>
               <p className="stat__label">Acres of Domestic Tariff Area</p>
             </div>

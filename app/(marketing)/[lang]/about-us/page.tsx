@@ -60,8 +60,8 @@ export default function AboutUs() {
             </div>
             <div className="home-stats">
               <div><span className="home-stat__icon">▧</span><strong>2,776.23</strong><small>Acres under<br />development</small></div>
-              <div><span className="home-stat__icon">♧</span><strong>1,900</strong><small>Acres of Multiproduct<br />SEZ</small></div>
-              <div><span className="home-stat__icon">⌂</span><strong>877</strong><small>Acres of Domestic<br />Tariff Area</small></div>
+              <div><span className="home-stat__icon">♧</span><strong>1,899</strong><small>Acres of Multiproduct<br />SEZ</small></div>
+              <div><span className="home-stat__icon">⌂</span><strong>877.23</strong><small>Acres of Domestic<br />Tariff Area</small></div>
               <div><span className="home-stat__icon">⌁</span><strong>8 km</strong><small>NH-16<br />frontage</small></div>
           </div>
         </div>

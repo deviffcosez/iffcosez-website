@@ -30,7 +30,7 @@ export default function SezPage() {
                 <h2>Built for integrated agro-industrial activity</h2>
               </div>
               <p className="lead">
-                The 1,900-acre SEZ brings together processing, logistics, utilities and support
+                The 1,899-acre SEZ brings together processing, logistics, utilities and support
                 infrastructure in one connected ecosystem, with the incentives available under the
                 SEZ framework.
               </p>
@@ -54,7 +54,7 @@ export default function SezPage() {
           <div className="stats" data-reveal="">
             <div className="stat">
               <div className="stat__value">
-                <span data-count="1900">1,900</span>
+                <span data-count="1899">1,899</span>
               </div>
               <p className="stat__label">Acres of notified multiproduct SEZ</p>
             </div>
