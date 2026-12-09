@@ -14,6 +14,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   trailingSlash: true,
 
+  // Dev only: lets http://127.0.0.1:3020 hydrate (Next blocks it by default).
+  allowedDevOrigins: ["127.0.0.1"],
+
   images: {
     // Admin-only: blog cover images and media library thumbnails are stored
     // in this Supabase project's Storage buckets and rendered via next/image.

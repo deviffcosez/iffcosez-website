@@ -226,9 +226,16 @@ export default async function Home() {
         <div className="container">
           <div className="home-investment__intro">
             <div className="home-reference__kicker">Highlights</div>
-            <h2 id="home-video-title">Hon&apos;ble Chief Minister&apos;s Visit to IKSEZ</h2>
+            <h2 id="home-video-title">
+              Hon&apos;ble Chief Minister of Andhra Pradesh Visits IKSEZ Stall
+            </h2>
+            <p>
+              Hon&apos;ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited
+              the IKSEZ Stall at the AP REIMAGING Public Finance Summit 2026 at Vijayawada on
+              02.12.2026 and 03.12.2026.
+            </p>
           </div>
-          <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister's Visit to IKSEZ" />
+          <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited IKSEZ Stall at AP REIMAGING Public Finance Summit 2026, Vijayawada" />
         </div>
       </section>
 
