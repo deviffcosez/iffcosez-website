@@ -17,7 +17,9 @@ const CONNECTIVITY_AND_AREA = [
   {
     title: "Rail",
     icon: TrainFront,
-    facts: [{ value: "20 km", label: "From Nellore Railway Station", icon: TrainFront }],
+    facts: [{ value: "20 km", label: "From Nellore Railway Station", icon: TrainFront },
+      { value: "15 km", label: "Padugupadu Railway Station ( Cargo Point)", icon: TrainFront }
+    ],
   },
   {
     title: "Port",
@@ -25,6 +27,7 @@ const CONNECTIVITY_AND_AREA = [
     facts: [
       { value: "50 km", label: "From Krishnapatnam Port", icon: Ship },
       { value: "50 km", label: "From Ramayapatnam Port", icon: Ship },
+      { value: "200 km", label: "Chennai Port", icon: Ship },
     ],
   },
   {

@@ -123,7 +123,7 @@ export const leadershipPageProfiles: LeadershipPageProfile[] = [
   {
     name: "Smt. D. Lakshmi Parthasarathy",
     group: "board",
-    role: "Retired I.A.S.",
+    role: "IAS ( Retired) and Chairperson and Managing Director of the Amaravati Development Corporation (ADC) in Andhra Pradesh",
     image: "/images/leadership/lakshmi-parthasarathy.jpg",
   },
   {

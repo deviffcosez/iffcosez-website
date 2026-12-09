@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Building2 } from "lucide-react";
+import { Building2, Droplets } from "lucide-react";
 import PanelBanner from "@/components/PanelBanner";
 import StrategicLocation from "@/components/StrategicLocation";
 import ConnectivityLocation from "@/components/ConnectivityLocation";
@@ -43,7 +43,7 @@ export default async function Home() {
           <div className="hero__grid">
             <div className="hero__content">
               <span className="hero__eyebrow">
-                <span className="dot"></span> Notified Multi Product SEZ
+                <span className="dot"></span> A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area ( DTA)
               </span>
               <h1>Your Gateway to Industrial Excellence</h1>
               <p className="hero__text">
@@ -79,10 +79,11 @@ export default async function Home() {
               <Link className="btn btn--green" href="/about-us/">Read More →</Link>
             </div>
             <div className="home-stats">
-              <div><span className="home-stat__icon">♧</span><strong>1899</strong><small>Acres of Multiproduct<br />Special Economic Zone</small></div>
+              <div><span className="home-stat__icon"><Building2 aria-hidden="true" size={24} /></span><strong>1899</strong><small>Acres of Multiproduct<br />Special Economic Zone</small></div>
               <div><span className="home-stat__icon">⌁</span><strong>877.23</strong><small>Acres of Domestic Tariff<br />Area (DTA)</small></div>
               <div><span className="home-stat__icon">▥</span><strong>8 km</strong><small>Frontage on National<br />Highway 16</small></div>
               <div><span className="home-stat__icon">⌂</span><strong>220 kV</strong><small>Power Station for<br />power supply</small></div>
+              <div><span className="home-stat__icon"><Droplets aria-hidden="true" size={24} /></span><strong>45 MLD</strong><small>Water<br />supply</small></div>
             </div>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default async function Home() {
             <div className="home-section-head">
               <div>
                 <div className="home-reference__kicker">Our Customers</div>
-                <h2 id="home-customers-title">Companies operating at IKSEZ</h2>
+                <h2 id="home-customers-title">Companies at IKSEZ</h2>
               </div>
             </div>
             <ul className="home-customers__grid">

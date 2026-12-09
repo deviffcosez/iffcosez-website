@@ -103,7 +103,7 @@ export const PANEL_BANNERS: PanelBanner[] = [
     id: "investment",
     headline: "Investment Opportunities at IKSEZ",
     points: [
-      { label: "Attractive Incentives", icon: Percent },
+      { label: "Attractive Logistical Convenience", icon: Percent },
       { label: "Supportive Policy Environment", icon: Scale },
       { label: "Ease of Doing Business", icon: FileCheck },
       { label: "High Growth Potential", icon: TrendingUp },
@@ -128,7 +128,7 @@ export const PANEL_BANNERS: PanelBanner[] = [
     headline: "Plug-and-Play Industrial Development",
     subline: "Ready Infrastructure | Faster Setup | Lower Time to Market",
     points: [
-      { label: "Pre-Developed Plots", icon: LayoutGrid },
+      { label: "Developed Plots", icon: LayoutGrid },
       { label: "Built-up Roads", icon: Route },
       { label: "Utilities Ready", icon: Zap },
       { label: "Hassle-Free Approvals", icon: FileCheck },

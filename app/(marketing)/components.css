@@ -1003,7 +1003,7 @@
 }
 .home-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-left: 1px solid var(--color-border);
 }
 .home-stats > div {
@@ -2013,7 +2013,7 @@
 .home-highlight + .home-highlight { margin-top: 56px; }
 
 /* Justified body copy: About Us, Tenants, Infrastructure, Eco Systems and CMS pages (Knowledge Center etc.). Left-aligned on narrow screens, where justification leaves uneven gaps. */
-.about-page-about .home-about__copy p,
+.home-about__copy p,
 .about-brief > .container > p,
 .about-brief .check-list li,
 .customer-opportunities__copy p,
@@ -2026,7 +2026,7 @@
 .cms-card p,
 .compliance-item__body p { text-align: justify; text-justify: inter-word; }
 @media (max-width: 600px) {
-  .about-page-about .home-about__copy p,
+  .home-about__copy p,
   .about-brief > .container > p,
   .about-brief .check-list li,
   .customer-opportunities__copy p,

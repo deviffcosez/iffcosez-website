@@ -41,7 +41,6 @@ const INFRASTRUCTURE = [
     paragraphs: [
       "Water infrastructure is designed to serve the varied requirements of industries, including processes that need different water quality specifications.",
       "The Government of Andhra Pradesh has approved drawing 10 Million Gallons per Day (MGD) from the nearby Kanigiri Reservoir in the Pennar River System. Twin pipelines extend approximately 13 kilometres and are designed to convey 45 Million Litres per Day (MLD). An internal water pond covers approximately 79 acres (31 hectares).",
-      "A desalination plant and Common Effluent Treatment Plant (CETP) are also envisaged to support long-term water security, treatment and reuse.",
     ],
   },
   {
