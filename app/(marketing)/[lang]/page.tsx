@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Building2 } from "lucide-react";
 import PanelBanner from "@/components/PanelBanner";
@@ -79,8 +80,8 @@ export default async function Home() {
               <Link className="btn btn--green" href="/about-us/">Read More →</Link>
             </div>
             <div className="home-stats">
-              <div><span className="home-stat__icon">♧</span><strong>1,900</strong><small>Acres of Multiproduct<br />Special Economic Zone</small></div>
-              <div><span className="home-stat__icon">⌁</span><strong>877</strong><small>Acres of Domestic Tariff<br />Area (DTA)</small></div>
+              <div><span className="home-stat__icon">♧</span><strong>1899</strong><small>Acres of Multiproduct<br />Special Economic Zone</small></div>
+              <div><span className="home-stat__icon">⌁</span><strong>877.23</strong><small>Acres of Domestic Tariff<br />Area (DTA)</small></div>
               <div><span className="home-stat__icon">▥</span><strong>8 km</strong><small>Frontage on National<br />Highway 16</small></div>
               <div><span className="home-stat__icon">⌂</span><strong>220 kV</strong><small>Power Station for<br />power supply</small></div>
             </div>
@@ -235,6 +236,15 @@ export default async function Home() {
               02.12.2026 and 03.12.2026.
             </p>
           </div>
+          <figure className="home-video__photo">
+            <Image
+              src="/images/chairman-with-pm-modu.jpeg"
+              alt="IFFCO Chairman in meeting with Hon'ble Prime Minister Shri Narendra Modi"
+              width={1280}
+              height={824}
+              sizes="(max-width: 900px) 100vw, 900px"
+            />
+          </figure>
           <YouTubeFacade id="djiJHxGUb6Q" title="Hon'ble Chief Minister of Andhra Pradesh Sri Nara Chandra Babu Naidu Garu visited IKSEZ Stall at AP REIMAGING Public Finance Summit 2026, Vijayawada" />
         </div>
       </section>
