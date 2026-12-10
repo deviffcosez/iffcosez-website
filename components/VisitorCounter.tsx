@@ -38,7 +38,7 @@ export default function VisitorCounter() {
   return (
     <div className="footer__visitors">
       <div className="footer__visitors-head">
-        <span className="footer__visitors-icon" aria-hidden="true"><Users size={18} /></span>
+        <span className="footer__visitors-icon" aria-hidden="true"><Users size={15} /></span>
         <span className="footer__visitors-label">Visitors</span>
       </div>
       <div className="footer__visitors-count" role="img" aria-label={`${total} visitors`}>
