@@ -86,6 +86,7 @@ export default function Footer({ lang, common, labels, nav }: FooterProps) {
                 </svg>
               </a>
             </div>
+            <VisitorCounter />
           </div>
 
           <div>
@@ -120,12 +121,9 @@ export default function Footer({ lang, common, labels, nav }: FooterProps) {
         </div>
 
         <div className="footer__bottom">
-          <div className="footer__legal">
-            <p className="mb-0">
-              &copy; <FooterYear /> {labels.rightsReserved}
-            </p>
-            <VisitorCounter />
-          </div>
+          <p className="mb-0">
+            &copy; <FooterYear /> {labels.rightsReserved}
+          </p>
           <div className="footer__controls">
             <Link href={href("/privacy-policy/")}>{labels.links.privacyPolicy}</Link>
             <Link className="footer__admin" href="/admin/" aria-label={labels.adminAriaLabel} title={labels.adminTitle}>

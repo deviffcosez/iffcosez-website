@@ -1575,8 +1575,11 @@
   padding-block: var(--sp-5); border-top: 1px solid var(--color-divider);
   font-size: var(--fs-xs); color: var(--color-footer-muted);
 }
-.footer__legal { display: grid; gap: var(--sp-1); }
-.footer__visitors strong { color: var(--color-footer-text); }
+.footer__visitors { margin-top: var(--sp-5); }
+.footer__visitors p { margin: 0; }
+.footer__visitors-since { font-size: var(--fs-md, 1rem); color: var(--color-footer-muted); }
+.footer__visitors-label { margin-top: var(--sp-2) !important; font-size: var(--fs-md, 1rem); color: var(--color-footer-muted); }
+.footer__visitors-count { margin-top: var(--sp-2) !important; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: .02em; color: var(--color-heading); }
 .footer__bottom nav { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
 .footer__controls { display: flex; align-items: center; gap: var(--sp-3); }
 .footer__admin {

@@ -34,8 +34,10 @@ export default function VisitorCounter() {
 
   if (total === null) return null;
   return (
-    <p className="footer__visitors mb-0">
-      Visitors: <strong>{total.toLocaleString("en-IN")}</strong> <span>(since December 2026)</span>
-    </p>
+    <div className="footer__visitors">
+      <p className="footer__visitors-since">Since December 2026</p>
+      <p className="footer__visitors-label">Visitors</p>
+      <p className="footer__visitors-count" aria-live="polite">{total}</p>
+    </div>
   );
 }
