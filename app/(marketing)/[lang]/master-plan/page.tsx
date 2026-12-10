@@ -17,7 +17,7 @@ export default function MasterPlan() {
   return (
     <>
       <PageHero
-        title="Master Plan"
+        title="Master Plan (Tentative)"
         subtitle="Click the plan to view it full size."
         banner="/images/master-plan-banner.webp"
       />
