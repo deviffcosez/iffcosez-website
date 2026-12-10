@@ -47,7 +47,7 @@ const INFRASTRUCTURE = [
     title: "Power Supply & Electrical Infrastructure",
     icon: Zap,
     paragraphs: [
-      "The Industrial Park features a 220/132/33 kV substation, with provision for approximately 100 MW of dedicated power supply. Distribution at 132 kV and 33 kV is planned to serve industrial manufacturing and operational requirements.",
+      "The Industrial Park is served by a 220/132/33 kV Extra High Voltage (EHV) Substation established by APTRANSCO, with an envisaged power supply capacity of approximately 100 MW to cater to the requirements of industrial units within IKSEZ. Further, the existing EHV Substation provides for power distribution at 132 kV and 33 kV voltage levels through APSPDCL, facilitating reliable power connectivity for industries operating within the Industrial Park.",
       "The Government of Andhra Pradesh is working towards additional power infrastructure to strengthen the regional electricity network and support future industrial growth.",
     ],
   },

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#073a27" />
+    <meta name="description" content="IFFCO Kisan SEZ website inauguration" />
+    <title>IFFCO Kisan SEZ | Website Inauguration</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { min-height: 100svh; margin: 0; min-width: 320px; background: #062b20; color: #fffdf4; font-family: Georgia, "Times New Roman", serif; }
+      .stage { position: relative; display: grid; min-height: 100svh; place-items: center; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 50% 18%, #387759 0, #124931 32%, #062b20 73%); }
+      .stage::before, .stage::after { content: ""; position: absolute; z-index: -1; width: 40rem; height: 40rem; border: 1px solid rgba(218, 177, 70, .14); border-radius: 50%; }
+      .stage::before { top: -23rem; left: -19rem; box-shadow: 0 0 0 5rem rgba(218, 177, 70, .03), 0 0 0 10rem rgba(218, 177, 70, .025); }
+      .stage::after { right: -21rem; bottom: -24rem; box-shadow: 0 0 0 6rem rgba(218, 177, 70, .035), 0 0 0 12rem rgba(218, 177, 70, .02); }
+      .content { width: min(90%, 760px); padding: 2rem; place-self: center; text-align: center; opacity: 0; transform: translateY(14px); animation: reveal .9s 1.65s ease-out forwards; }
+      .emblem { display: grid; width: 78px; height: 78px; margin: 0 auto 1.45rem; place-items: center; border: 1px solid #d9b146; border-radius: 50%; color: #edcc70; font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -2px; box-shadow: 0 0 0 8px rgba(217,177,70,.12); }
+      .eyebrow { margin: 0 0 1rem; color: #f2d882; font-family: Arial, sans-serif; font-size: .71rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+      h1 { display: flex; justify-content: center; max-width: 700px; margin: 0 auto; font-size: clamp(1.25rem, 6vw, 5.4rem); font-weight: 400; line-height: .98; letter-spacing: -.045em; text-align: center; white-space: nowrap; }
+      h1 strong { color: #f1cd65; font-weight: inherit; }
+      .rule { width: 68px; height: 2px; margin: 1.75rem auto; background: #d9b146; }
+      .intro { max-width: 510px; margin: auto; color: #d8e4d6; font-family: Arial, sans-serif; font-size: clamp(.95rem, 1.7vw, 1.08rem); line-height: 1.65; }
+      .launch { display: inline-flex; align-items: center; gap: .75rem; margin-top: 2.25rem; padding: 1rem 1.45rem; border: 1px solid #e6c65e; background: #e6c65e; color: #093424; font: 700 .75rem/1 Arial, sans-serif; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: transform .2s, background .2s; }
+      .launch:hover, .launch:focus-visible { background: #fff0ae; transform: translateY(-3px); }
+      .launch span { font-size: 1.1rem; line-height: .7; }
+      .countdown { margin: 1.25rem 0 0; color: rgba(255,255,255,.7); font: .76rem/1.4 Arial, sans-serif; }
+      .curtain { position: fixed; inset: 0; z-index: 5; display: flex; pointer-events: none; }
+      .panel { position: relative; width: 50%; height: 100%; background: linear-gradient(90deg, #3d0611, #790d21 45%, #510714); box-shadow: inset -18px 0 35px rgba(0,0,0,.3); }
+      .panel::after { content: ""; position: absolute; inset: 0; opacity: .45; background: repeating-linear-gradient(90deg, transparent 0 7%, rgba(255,210,160,.18) 8%, rgba(28,0,5,.3) 11%, transparent 15%); mix-blend-mode: soft-light; }
+      .panel:first-child { transform-origin: left; animation: open-left 1.55s .25s cubic-bezier(.7,0,.2,1) forwards; }
+      .panel:last-child { transform-origin: right; animation: open-right 1.55s .25s cubic-bezier(.7,0,.2,1) forwards; }
+      .tie { position: absolute; z-index: 6; top: 45%; left: 50%; width: 74px; height: 14px; border-radius: 50%; background: #e8c159; box-shadow: 0 4px 8px rgba(0,0,0,.4); transform: translate(-50%, -50%); animation: untie .45s .15s ease-out forwards; }
+      .footer { position: absolute; bottom: 1.6rem; color: rgba(255,255,255,.54); font: .63rem Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+      @keyframes open-left { to { transform: translateX(-100%); } }
+      @keyframes open-right { to { transform: translateX(100%); } }
+      @keyframes untie { to { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; scroll-behavior: auto !important; } .curtain { display: none; } .content { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="content" aria-labelledby="welcome-title">
+        <div class="emblem" aria-label="IFFCO Kisan SEZ">IK</div>
+        <p class="eyebrow">A new chapter begins</p>
+        <h2>Welcome to the inauguration of </h2>
+        <h1><strong>IFFCO Kisan SEZ Website</strong></h1>
+        <div class="rule" aria-hidden="true"></div>
+        <a class="launch" href="https://iffcosez.in" aria-label="Launch the IFFCO Kisan SEZ website">Launch website <span aria-hidden="true">→</span></a>
+        <p class="countdown" id="countdown" aria-live="polite">Launching website in 5 seconds…</p>
+      </section>
+      <p class="footer">IFFCO Kisan SEZ Limited</p>
+    </main>
+    <div class="curtain" aria-hidden="true"><div class="panel"></div><div class="panel"></div></div><div class="tie" aria-hidden="true"></div>
+    <script>
+      const target = "https://iffcosez.in";
+      const countdown = document.getElementById("countdown");
+      let seconds = 5;
+      const timer = setInterval(() => {
+        seconds -= 1;
+        countdown.textContent = `Launching website in ${seconds} second${seconds === 1 ? "" : "s"}…`;
+        if (seconds === 0) { clearInterval(timer); window.location.replace(target); }
+      }, 1000);
+    </script>
+  </body>
+</html>

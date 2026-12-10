@@ -25,3 +25,4 @@ next-env.d.ts
 
 # staging folder for manual Supabase Storage uploads
 /supabase-upload/
+supabase/.temp/
