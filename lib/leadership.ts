@@ -132,6 +132,8 @@ export const leadershipPageProfiles: LeadershipPageProfile[] = [
     group: "board",
     role: "IAS ( Retired)",
     image: "/images/leadership/balvinder-kumar.jpg",
+
+    bio: "Shri Balvinder Kumar, IAS (Retd.) with extensive experience in public administration, industrial development, infrastructure, urban planning, transport and governance. Over the course of his distinguished administrative career, he has held several important positions in the Government of Andhra Pradesh.\n\nHis key assignments include Principal Secretary in the Transport, Roads & Buildings Department; Public Enterprises Department; Tourism & Culture Department; Industries Department and Infrastructure Authority; and Youth Affairs & Sports Department. He also served as Vice-Chairperson of the Hyderabad Urban Development Authority (HUDA), Commissioner of Sericulture, District Collector of Krishna, Khammam and Nellore, and Managing Director in various government departments and organizations.\n\nHis professional experience encompasses industrial policy and promotion, infrastructure development, urban administration, public enterprise management, tourism promotion, transport administration, land revenue management and district governance. His leadership across these diverse sectors reflects a strong understanding of government administration, institutional development and public infrastructure.",
   },
   // {
   //   name: "Dr. T. Sudhakar",
