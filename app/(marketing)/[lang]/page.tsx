@@ -12,8 +12,7 @@ import { COMPANY_LOGO_TAG } from "@/lib/mediaTypes";
 
 export const metadata: Metadata = {
   title: "IFFCO Kisan SEZ | Agribusiness Special Economic Zone & Integrated Agropark",
-  description:
-    "IFFCO Kisan SEZ is being setup as an Agribusiness Special Economic Zone based on the concept of Integrated Agropark, with customs duty, income tax and sales tax concessions provided by the Government of India.",
+  description:"",
 };
 
 export const revalidate = 300;
