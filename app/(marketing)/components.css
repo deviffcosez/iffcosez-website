@@ -2034,7 +2034,7 @@
 .home-video__photo img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.15); }
 .home-highlight + .home-highlight { margin-top: 56px; }
 
-/* Justified body copy: About Us, Tenants, Infrastructure, Eco Systems and CMS pages (Knowledge Center etc.). Left-aligned on narrow screens, where justification leaves uneven gaps. */
+/* Justified body copy: About Us, Tenants, Infrastructure, Eco Systems, Leadership and CMS pages (Knowledge Center etc.). Left-aligned on narrow screens, where justification leaves uneven gaps. */
 .home-about__copy p,
 .about-brief > .container > p,
 .about-brief .check-list li,
@@ -2046,6 +2046,10 @@
 .cms-body p,
 .cms-body li,
 .cms-card p,
+.leadership-profile__preview,
+.leadership-profile__bio,
+.leadership-profile__section p,
+.leadership-profile__section li,
 .compliance-item__body p { text-align: justify; text-justify: inter-word; }
 @media (max-width: 600px) {
   .home-about__copy p,
@@ -2059,5 +2063,9 @@
   .cms-body p,
   .cms-body li,
   .cms-card p,
+  .leadership-profile__preview,
+  .leadership-profile__bio,
+  .leadership-profile__section p,
+  .leadership-profile__section li,
   .compliance-item__body p { text-align: left; }
 }
