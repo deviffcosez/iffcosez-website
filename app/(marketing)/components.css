@@ -1575,6 +1575,8 @@
   padding-block: var(--sp-5); border-top: 1px solid var(--color-divider);
   font-size: var(--fs-xs); color: var(--color-footer-muted);
 }
+.footer__legal { display: grid; gap: var(--sp-1); }
+.footer__visitors strong { color: var(--color-footer-text); }
 .footer__bottom nav { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
 .footer__controls { display: flex; align-items: center; gap: var(--sp-3); }
 .footer__admin {

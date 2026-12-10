@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import FooterYear from "./FooterYear";
+import VisitorCounter from "./VisitorCounter";
 import ThemeToggle from "./ThemeToggle";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
@@ -119,9 +120,12 @@ export default function Footer({ lang, common, labels, nav }: FooterProps) {
         </div>
 
         <div className="footer__bottom">
-          <p className="mb-0">
-            &copy; <FooterYear /> {labels.rightsReserved}
-          </p>
+          <div className="footer__legal">
+            <p className="mb-0">
+              &copy; <FooterYear /> {labels.rightsReserved}
+            </p>
+            <VisitorCounter />
+          </div>
           <div className="footer__controls">
             <Link href={href("/privacy-policy/")}>{labels.links.privacyPolicy}</Link>
             <Link className="footer__admin" href="/admin/" aria-label={labels.adminAriaLabel} title={labels.adminTitle}>
