@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Users } from "lucide-react";
 
 const COUNTED_KEY = "iksez_visitor_counted";
 
@@ -33,11 +34,19 @@ export default function VisitorCounter() {
   }, []);
 
   if (total === null) return null;
+  const digits = String(total).split("");
   return (
     <div className="footer__visitors">
+      <div className="footer__visitors-head">
+        <span className="footer__visitors-icon" aria-hidden="true"><Users size={18} /></span>
+        <span className="footer__visitors-label">Visitors</span>
+      </div>
+      <div className="footer__visitors-count" role="img" aria-label={`${total} visitors`}>
+        {digits.map((d, i) => (
+          <span key={i} aria-hidden="true">{d}</span>
+        ))}
+      </div>
       <p className="footer__visitors-since">Since December 2026</p>
-      <p className="footer__visitors-label">Visitors</p>
-      <p className="footer__visitors-count" aria-live="polite">{total}</p>
     </div>
   );
 }
