@@ -1208,6 +1208,9 @@
   -webkit-line-clamp: 5;
 }
 .leadership-profile__details[open] .leadership-profile__preview { display: block; }
+/* Bios may separate paragraphs with a blank line ("\n\n"); show them only when expanded so the 5-line preview stays compact. */
+.leadership-profile__details[open] .leadership-profile__preview,
+.leadership-profile__bio { white-space: pre-line; }
 .leadership-profile__toggle {
   display: inline-block;
   color: var(--color-link);
