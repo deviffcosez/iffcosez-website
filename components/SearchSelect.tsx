@@ -101,6 +101,10 @@ export default function SearchSelect({
         onBlur={close}
         onKeyDown={onKeyDown}
       />
+      {/* The same chevron as the admin dropdowns; clicks fall through to the input. */}
+      <svg className={`search-select__caret${isOpen ? " is-open" : ""}`} viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
       {isOpen && (
         // preventDefault keeps focus in the input while an option is clicked.
         <ul className="search-select__list" id={`${id}-list`} role="listbox" ref={listRef} onMouseDown={(e) => e.preventDefault()}>
