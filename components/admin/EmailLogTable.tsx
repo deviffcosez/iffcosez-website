@@ -8,7 +8,7 @@ import type { EmailLogRow } from '@/lib/email/types';
 import { errorCls, okCls } from './emailStyles';
 
 const columns: DataColumn<EmailLogRow>[] = [
-  { key: 'subject', label: 'Subject', primary: true, render: (r) => r.subject },
+  { key: 'subject', label: 'Subject', primary: true, className: 'min-w-64', render: (r) => r.subject },
   {
     key: 'when',
     label: 'When (IST)',
