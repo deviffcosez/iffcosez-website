@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox, DateTimeField } from '@buildframe/ui';
 import { useActionState, useState, useTransition } from 'react';
 import { Users, Loader2, Trash2, AlertTriangle, X } from 'lucide-react';
 import { saveLead, deleteLead } from '@/app/admin/(protected)/leads/actions';
@@ -249,29 +250,23 @@ export function LeadForm({ lead }: { lead?: LeadFormLead }) {
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
                 <label className={labelCls} htmlFor="status">Status</label>
-                <select
+                <Combobox
                   id="status"
                   name="status"
+                  required
                   defaultValue={lead?.status ?? 'new'}
-                  className={inputCls}
-                >
-                  {STATUS_OPTIONS.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                  options={STATUS_OPTIONS.map((s) => ({ value: s, label: s }))}
+                />
               </div>
               <div>
                 <label className={labelCls} htmlFor="rating">Rating</label>
-                <select id="rating" name="rating" defaultValue={lead?.rating ?? ''} className={inputCls}>
-                  <option value="">Unrated</option>
-                  {RATING_OPTIONS.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
+                <Combobox
+                  id="rating"
+                  name="rating"
+                  emptyLabel="Unrated"
+                  defaultValue={lead?.rating ?? ''}
+                  options={RATING_OPTIONS.map((r) => ({ value: r, label: r }))}
+                />
               </div>
               <div>
                 <label className={labelCls} htmlFor="estimated_value">Estimated value</label>
@@ -301,12 +296,11 @@ export function LeadForm({ lead }: { lead?: LeadFormLead }) {
               {lead && (
                 <div>
                   <label className={labelCls} htmlFor="converted_at">Converted at</label>
-                  <input
+                  <DateTimeField
                     id="converted_at"
                     name="converted_at"
-                    type="datetime-local"
+                    label="Converted at"
                     defaultValue={toDatetimeLocal(lead.converted_at)}
-                    className={inputCls}
                   />
                 </div>
               )}

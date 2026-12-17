@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -595,17 +596,19 @@ export function NavigationManager({ items }: { items: AdminNavItem[] }) {
                   <div className="space-y-1.5">
                     <span className="block text-sm font-medium text-slate-700 dark:text-slate-200">Bottom menu (footer)</span>
                     <div className="flex flex-wrap items-center gap-2">
-                      <select
-                        value={draft.footer_group ?? ''}
-                        onChange={(e) =>
-                          update({ footer_group: (e.target.value || null) as 'explore' | 'information' | null })
-                        }
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
-                      >
-                        <option value="">Not in the footer</option>
-                        <option value="explore">Footer: Explore column</option>
-                        <option value="information">Footer: Information column</option>
-                      </select>
+                      <div className="w-64">
+                        <Combobox
+                          size="sm"
+                          aria-label="Footer column"
+                          emptyLabel="Not in the footer"
+                          value={draft.footer_group ?? ''}
+                          onChange={(v) => update({ footer_group: (v || null) as 'explore' | 'information' | null })}
+                          options={[
+                            { value: 'explore', label: 'Footer: Explore column' },
+                            { value: 'information', label: 'Footer: Information column' },
+                          ]}
+                        />
+                      </div>
                       {draft.footer_group && (
                         <label className="flex items-center gap-1.5 text-sm text-slate-500">
                           Order

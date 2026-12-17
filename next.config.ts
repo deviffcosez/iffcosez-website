@@ -14,6 +14,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   trailingSlash: true,
 
+  // Admin controls, shipped as TypeScript source.
+  transpilePackages: ["@buildframe/ui"],
+
   // Dev only: lets http://127.0.0.1:3020 hydrate (Next blocks it by default).
   allowedDevOrigins: ["127.0.0.1"],
 

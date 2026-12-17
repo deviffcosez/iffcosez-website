@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import React from 'react';
 import { useActionState } from 'react';
 import { FileText, Loader2, Code, Eye, Languages } from 'lucide-react';
@@ -166,19 +167,13 @@ export function BlogForm({
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className={labelCls} htmlFor="category">Category<Required /></label>
-                    <select
+                    <Combobox
                       id="category"
                       name="category_id"
                       required
                       defaultValue={String(post?.category_id ?? categoryOptions[0]?.id ?? '')}
-                      className={inputCls}
-                    >
-                      {categoryOptions.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
+                      options={categoryOptions.map((c) => ({ value: String(c.id), label: c.name }))}
+                    />
                   </div>
                   <div>
                     <label className={labelCls} htmlFor="read_minutes">Read time (minutes)</label>

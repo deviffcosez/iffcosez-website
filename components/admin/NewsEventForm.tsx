@@ -1,5 +1,6 @@
 'use client';
 
+import { DateField } from '@buildframe/ui';
 import React from 'react';
 import { useActionState } from 'react';
 import { Newspaper, Loader2, Code, Eye, Upload, X, ImageOff, GripVertical } from 'lucide-react';
@@ -74,13 +75,7 @@ export function NewsEventForm({ post }: { post?: NewsEventFormPost }) {
                   <label className={labelCls} htmlFor="event_date">
                     Event date <span className="ml-1 font-normal normal-case text-slate-400">(optional)</span>
                   </label>
-                  <input
-                    id="event_date"
-                    name="event_date"
-                    type="date"
-                    defaultValue={post?.event_date ?? ''}
-                    className={inputCls}
-                  />
+                  <DateField id="event_date" name="event_date" label="Event date" defaultValue={post?.event_date ?? ''} />
                 </div>
               </div>
 

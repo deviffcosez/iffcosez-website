@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import { useActionState, useState } from 'react';
 import { Mail, Loader2 } from 'lucide-react';
 import { saveTemplate } from '@/app/admin/(protected)/email-templates/actions';
@@ -56,12 +57,13 @@ export function EmailTemplateForm({ template, providers }: { template: EmailTemp
               {field('reply_to', 'Reply-To', template.reply_to, '{{email}}')}
               <div>
                 <label className={labelCls} htmlFor="provider_id">Send with</label>
-                <select id="provider_id" name="provider_id" defaultValue={template.provider_id ?? ''} className={inputCls}>
-                  <option value="">Default provider</option>
-                  {providers.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
-                  ))}
-                </select>
+                <Combobox
+                  id="provider_id"
+                  name="provider_id"
+                  defaultValue={String(template.provider_id ?? '')}
+                  emptyLabel="Default provider"
+                  options={providers.map((p) => ({ value: String(p.id), label: p.name }))}
+                />
               </div>
               <label className={checkCls}>
                 <input type="checkbox" name="is_active" defaultChecked={template.is_active} className="rounded" />

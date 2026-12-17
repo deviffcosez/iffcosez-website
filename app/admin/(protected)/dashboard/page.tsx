@@ -1,3 +1,4 @@
+import { DashboardRangeForm } from '@/components/admin/DashboardRangeForm';
 import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { BarChart3, Eye, Activity, UserPlus, FileText, Image as ImageIcon, KeyRound } from 'lucide-react';
@@ -123,37 +124,7 @@ export default async function AdminDashboardPage({
                 </Link>
               ))}
             </div>
-            <form
-              action="/admin/dashboard"
-              method="get"
-              className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 px-2 py-0.5"
-            >
-              <input
-                type="date"
-                defaultValue={from}
-                max={to}
-                required
-                className="bg-transparent text-[11px] font-semibold text-slate-600 dark:text-slate-300 outline-none w-[110px]"
-              />
-              <span className="text-[11px] text-slate-400">to</span>
-              <input
-                type="date"
-                name="to"
-                defaultValue={to}
-                min={from}
-                className="bg-transparent text-[11px] font-semibold text-slate-600 dark:text-slate-300 outline-none w-[110px]"
-              />
-              <button
-                type="submit"
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
-                  isCustomRange
-                    ? 'bg-primary-600 text-white'
-                    : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
-                }`}
-              >
-                Apply
-              </button>
-            </form>
+            <DashboardRangeForm from={from} to={to} active={isCustomRange} />
             <RefreshButton />
           </>
         }

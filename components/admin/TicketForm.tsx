@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox, DateTimeField } from '@buildframe/ui';
 import { useActionState } from 'react';
 import Link from 'next/link';
 import { LifeBuoy, Loader2, ExternalLink } from 'lucide-react';
@@ -117,29 +118,23 @@ export function TicketForm({ ticket }: { ticket?: TicketFormTicket }) {
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="priority">Priority</label>
-                  <select id="priority" name="priority" defaultValue={ticket?.priority ?? ''} className={inputCls}>
-                    <option value="">Unset</option>
-                    {PRIORITY_OPTIONS.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
+                  <Combobox
+                    id="priority"
+                    name="priority"
+                    emptyLabel="Unset"
+                    defaultValue={ticket?.priority ?? ''}
+                    options={PRIORITY_OPTIONS.map((p) => ({ value: p, label: p }))}
+                  />
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="status">Status</label>
-                  <select
+                  <Combobox
                     id="status"
                     name="status"
+                    required
                     defaultValue={ticket?.status ?? 'open'}
-                    className={inputCls}
-                  >
-                    {STATUS_OPTIONS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
+                    options={STATUS_OPTIONS.map((s) => ({ value: s, label: s }))}
+                  />
                 </div>
               </div>
               {ticket && (
@@ -159,12 +154,11 @@ export function TicketForm({ ticket }: { ticket?: TicketFormTicket }) {
                   </div>
                   <div>
                     <label className={labelCls} htmlFor="resolved_at">Resolved at</label>
-                    <input
+                    <DateTimeField
                       id="resolved_at"
                       name="resolved_at"
-                      type="datetime-local"
+                      label="Resolved at"
                       defaultValue={toDatetimeLocal(ticket.resolved_at)}
-                      className={inputCls}
                     />
                   </div>
                 </div>

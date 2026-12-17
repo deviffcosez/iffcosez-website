@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import { useActionState } from 'react';
 import { Quote, Loader2 } from 'lucide-react';
 import { saveTestimonial } from '@/app/admin/(protected)/testimonials/actions';
@@ -112,16 +113,13 @@ export function TestimonialForm({ testimonial }: { testimonial?: TestimonialForm
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelCls} htmlFor="rating">Rating (1–5)</label>
-                  <select
+                  <Combobox
                     id="rating"
                     name="rating"
+                    required
                     defaultValue={String(testimonial?.rating ?? 5)}
-                    className={inputCls}
-                  >
-                    {[5, 4, 3, 2, 1].map((n) => (
-                      <option key={n} value={n}>{n} star{n !== 1 ? 's' : ''}</option>
-                    ))}
-                  </select>
+                    options={[5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} star${n !== 1 ? 's' : ''}` }))}
+                  />
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="display_order">

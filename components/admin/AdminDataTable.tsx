@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import React from 'react';
 import {
   Search,
@@ -83,17 +84,16 @@ function Pagination({
     <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
       <div className="flex items-center gap-2">
         <span>Rows per page:</span>
-        <select
-          value={pageSize}
-          onChange={(e) => onPageSize(Number(e.target.value))}
-          className="rounded-lg px-2 py-1 text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-        >
-          {PAGE_SIZES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <div className="w-20">
+          <Combobox
+            size="xs"
+            clearable={false}
+            aria-label="Rows per page"
+            value={String(pageSize)}
+            onChange={(v) => onPageSize(Number(v))}
+            options={PAGE_SIZES.map((s) => ({ value: String(s), label: String(s) }))}
+          />
+        </div>
         <span className="text-slate-400">
           {start}–{end} of {total}
         </span>

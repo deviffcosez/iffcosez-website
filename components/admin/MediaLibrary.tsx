@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import React from 'react';
 import Image from 'next/image';
 import { Upload, Loader2, Trash2, Copy, Check, Search, Globe, Lock, File as FileIconLucide } from 'lucide-react';
@@ -156,19 +157,16 @@ export function MediaLibrary({ initialMedia }: { initialMedia: MediaRow[] }) {
           />
         </div>
 
-        <select
-          value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value as MediaType | 'all')}
-          aria-label="Filter by type"
-          className="shrink-0 px-2.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-primary-500"
-        >
-          <option value="all">All types</option>
-          {MEDIA_TYPES.map((t) => (
-            <option key={t.value} value={t.value}>
-              {t.label}
-            </option>
-          ))}
-        </select>
+        <div className="w-44 shrink-0">
+          <Combobox
+            size="sm"
+            clearable={false}
+            aria-label="Filter by type"
+            value={typeFilter}
+            onChange={(v) => setTypeFilter(v as MediaType | 'all')}
+            options={[{ value: 'all', label: 'All types' }, ...MEDIA_TYPES.map((t) => ({ value: t.value, label: t.label }))]}
+          />
+        </div>
 
         <button
           type="button"
@@ -259,18 +257,14 @@ export function MediaLibrary({ initialMedia }: { initialMedia: MediaRow[] }) {
                   {item.file_name}
                 </p>
                 <p className="text-[10px] text-slate-400">{formatBytes(item.size_bytes)}</p>
-                <select
-                  value={getMediaType(item.tags)}
-                  onChange={(e) => handleTypeChange(item, e.target.value as MediaType)}
+                <Combobox
+                  size="xs"
+                  clearable={false}
                   aria-label="Media type"
-                  className="w-full px-1 py-1 rounded-md text-[10px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:border-primary-500"
-                >
-                  {MEDIA_TYPES.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
+                  value={getMediaType(item.tags)}
+                  onChange={(v) => handleTypeChange(item, v as MediaType)}
+                  options={MEDIA_TYPES.map((t) => ({ value: t.value, label: t.label }))}
+                />
                 <input
                   type="text"
                   placeholder={getMediaType(item.tags) === 'company-logo' ? 'Company name (alt text)' : getMediaType(item.tags) === 'gallery' ? 'Caption (alt text)' : 'Alt text'}

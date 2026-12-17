@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { Globe, Loader2, Lock, Plus, Upload, X } from 'lucide-react';
@@ -300,18 +301,13 @@ export function MediaUploadDialog({
               <label htmlFor="media-upload-type" className={LABEL_CLASS}>
                 Type
               </label>
-              <select
+              <Combobox
                 id="media-upload-type"
+                required
                 value={type}
-                onChange={(e) => setType(e.target.value as MediaType)}
-                className={FIELD_CLASS}
-              >
-                {MEDIA_TYPES.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
+                onChange={(v) => setType(v as MediaType)}
+                options={MEDIA_TYPES.map((t) => ({ value: t.value, label: t.label }))}
+              />
             </div>
 
             <fieldset>

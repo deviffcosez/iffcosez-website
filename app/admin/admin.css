@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@buildframe/ui/theme.css";
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -21,25 +22,36 @@
   --color-secondary-400: oklch(49.14% 0.1803 276.03);
 }
 
-/* Native date/time inputs render their calendar/clock picker icon using the
-   browser's default *light* control chrome regardless of dark: classes, so
-   on dark input backgrounds (LeadForm's "Converted at", etc.) the icon is a
-   near-invisible dark-grey-on-near-black glyph. color-scheme tells the
-   browser which chrome to draw. */
-input[type='date'],
-input[type='datetime-local'],
-input[type='time'],
-input[type='month'],
-input[type='week'] {
-  color-scheme: light;
+/* @buildframe/ui controls (dropdowns, date fields, tables), recoloured to the
+   admin console's green and slate. */
+:root {
+  --bf-canvas: #f8fafc;
+  --bf-surface: #ffffff;
+  --bf-surface-alt: #f1f5f9;
+  --bf-ink: #0f172a;
+  --bf-copy: #1e293b;
+  --bf-muted: #64748b;
+  --bf-line: #e2e8f0;
+  --bf-line-strong: #cbd5e1;
+  --bf-brand: var(--color-primary-600);
+  --bf-brand-hover: var(--color-primary-700);
+  --bf-brand-strong: var(--color-primary-700);
+  --bf-brand-bg: color-mix(in oklab, var(--color-primary-500) 12%, white);
 }
 
-.dark input[type='date'],
-.dark input[type='datetime-local'],
-.dark input[type='time'],
-.dark input[type='month'],
-.dark input[type='week'] {
-  color-scheme: dark;
+:root.dark {
+  --bf-canvas: #020617;
+  --bf-surface: #0f172a;
+  --bf-surface-alt: #1e293b;
+  --bf-ink: #f8fafc;
+  --bf-copy: #cbd5e1;
+  --bf-muted: #94a3b8;
+  --bf-line: #1e293b;
+  --bf-line-strong: #334155;
+  --bf-brand: var(--color-primary-600);
+  --bf-brand-hover: var(--color-primary-500);
+  --bf-brand-strong: var(--color-primary-400);
+  --bf-brand-bg: color-mix(in oklab, var(--color-primary-500) 18%, #0f172a);
 }
 
 /* Content inside the rich-text editor (components/admin/RichTextEditor.tsx).

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { DateFormatProvider } from '@buildframe/ui';
 import { createClient } from '@/lib/supabase/server';
 import { callRpc } from '@/lib/supabase/rpc';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
@@ -107,7 +108,11 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
             (full-bleed, sticky) followed by a padded content wrapper, so the
             header can span the full width of this column while staying
             pinned as the page content scrolls. */}
-        <main className="flex-1 min-w-0">{children}</main>
+        <main className="flex-1 min-w-0">
+          <DateFormatProvider dateFormat="DD/MM/YYYY" timeZone="Asia/Kolkata">
+            {children}
+          </DateFormatProvider>
+        </main>
       </div>
     </AdminShellProvider>
   );

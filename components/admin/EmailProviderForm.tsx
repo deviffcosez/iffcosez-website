@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import { useActionState, useState, useTransition } from 'react';
 import { Loader2 } from 'lucide-react';
 import {
@@ -39,17 +40,14 @@ export function EmailProviderForm({ provider }: { provider?: EmailProvider }) {
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className={labelCls} htmlFor={`${uid}-provider`}>Provider</label>
-            <select
+            <Combobox
               id={`${uid}-provider`}
               name="provider"
+              required
               value={kind}
-              onChange={(e) => setKind(e.target.value as ProviderKind)}
-              className={inputCls}
-            >
-              {Object.entries(PROVIDERS).map(([value, { label }]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
+              onChange={(v) => setKind(v as ProviderKind)}
+              options={Object.entries(PROVIDERS).map(([value, { label }]) => ({ value, label }))}
+            />
           </div>
           {input('name', 'Name', provider?.name ?? '', { required: true, placeholder: 'e.g. Website mail' })}
           {input('from_email', 'From email', provider?.from_email ?? '', { required: true, type: 'email' })}

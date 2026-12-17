@@ -1,5 +1,6 @@
 'use client';
 
+import { Combobox } from '@buildframe/ui';
 import { useActionState, useRef, useState } from 'react';
 import { Sparkles, Loader2, Upload, X } from 'lucide-react';
 import { saveHighlight } from '@/app/admin/(protected)/highlights/actions';
@@ -100,16 +101,17 @@ export function HighlightForm({ highlight }: { highlight?: AdminHighlightRow }) 
             <div className="space-y-4">
               <div>
                 <label className={labelCls} htmlFor="media_type">Type</label>
-                <select
+                <Combobox
                   id="media_type"
                   name="media_type"
+                  required
                   value={mediaType}
-                  onChange={(e) => setMediaType(e.target.value as 'image' | 'youtube')}
-                  className={inputCls}
-                >
-                  <option value="image">Image</option>
-                  <option value="youtube">YouTube video</option>
-                </select>
+                  onChange={(v) => setMediaType(v as 'image' | 'youtube')}
+                  options={[
+                    { value: 'image', label: 'Image' },
+                    { value: 'youtube', label: 'YouTube video' },
+                  ]}
+                />
               </div>
 
               {mediaType === 'youtube' ? (
