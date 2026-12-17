@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 // Matches artificial-wit-web-apps' DynamicForm.tsx section pattern: a
@@ -38,7 +39,8 @@ export function CollapsibleSection({
       {/* Hidden, not unmounted: these sections sit inside <form>s, and an
           unmounted input isn't submitted — collapsing a section used to
           silently clear its fields on save. */}
-      <div className="p-4" hidden={!open}>
+      {/* Opens for a field that fails validation, so the browser can point at it. */}
+      <div className="p-4" hidden={!open} onInvalidCapture={() => flushSync(() => setOpen(true))}>
         {children}
       </div>
     </div>

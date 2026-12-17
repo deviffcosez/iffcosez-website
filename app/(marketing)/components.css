@@ -1490,25 +1490,6 @@
 }
 .field textarea { min-height: 112px; resize: vertical; }
 
-.search-select { position: relative; }
-.search-select input[role="combobox"] { padding-right: 2.6rem; cursor: pointer; }
-.search-select__caret {
-  position: absolute; right: .85rem; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none;
-  fill: none; stroke: var(--color-neutral-400); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  transition: transform var(--dur-fast) var(--ease);
-}
-.search-select__caret.is-open { transform: rotate(180deg); }
-.search-select__list {
-  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0;
-  max-height: 300px; overflow-y: auto; margin: 0; padding: .35rem; list-style: none;
-  background: var(--color-surface); border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
-}
-.search-select__list li { margin: 0; padding: .55rem .7rem; border-radius: var(--radius-sm); font-size: var(--text-small); cursor: pointer; }
-.search-select__list li.is-active { background: var(--color-primary-50); }
-.search-select__list li[aria-selected="true"] { font-weight: 600; }
-.search-select__list li.search-select__empty { cursor: default; color: var(--color-neutral-400); }
-
 /* Investor / Others as a segmented toggle (real radios underneath) */
 .choice-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
 .choice-group__label { font-family: var(--font-display); font-size: var(--text-small); font-weight: 600; color: var(--color-text); }

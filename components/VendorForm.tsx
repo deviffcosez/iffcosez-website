@@ -1,59 +1,25 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import SearchSelect from "@/components/SearchSelect";
-import { VENDOR_SECTIONS, type VendorCategory, type VendorField } from "@/lib/vendorFields";
+import { buttonCls, errorCls, okCls } from "@/components/admin/emailStyles";
+import { VendorFieldSections } from "@/components/vendor/VendorFieldSections";
+import type { VendorCategory } from "@/lib/vendorFields";
 
 const SENT = "Thank you. Your registration has been received.";
 
-function Field({ field }: { field: VendorField }) {
-  const id = `vf-${field.key}`;
-  const common = { id, name: field.key, required: field.required, defaultValue: field.defaultValue };
-  return (
-    <div className="field">
-      <label htmlFor={id}>
-        {field.label}
-        {field.required && <span className="required" aria-hidden="true">*</span>}
-      </label>
-      {field.options ? (
-        <select {...common}>
-          <option value="">Select</option>
-          {field.options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-      ) : field.type === "textarea" ? (
-        <textarea {...common} maxLength={500} />
-      ) : (
-        <input
-          {...common}
-          type={field.type ?? "text"}
-          pattern={field.pattern}
-          placeholder={field.hint}
-          title={field.hint}
-          maxLength={field.type === "number" ? undefined : 200}
-          min={field.type === "number" ? 0 : undefined}
-          max={field.type === "number" ? 100 : undefined}
-          step={field.type === "number" ? "any" : undefined}
-        />
-      )}
-    </div>
-  );
-}
-
 export default function VendorForm({ categories }: { categories: VendorCategory[] }) {
+  // Changing the key starts the form afresh, dropdowns included.
+  const [formKey, setFormKey] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
-
     const { category_id, fax_check, ...data } = Object.fromEntries(new FormData(form)) as Record<string, string>;
     // Honeypot filled in: a bot. Show success and send nothing.
     if (fax_check) {
-      form.reset();
+      setFormKey((k) => k + 1);
       setFeedback({ type: "success", message: SENT });
       return;
     }
@@ -70,7 +36,7 @@ export default function VendorForm({ categories }: { categories: VendorCategory[
       if (!response.ok || result.is_success === false) {
         throw new Error(result.message || "We could not send your registration. Please try again.");
       }
-      form.reset();
+      setFormKey((k) => k + 1);
       setFeedback({ type: "success", message: SENT });
     } catch (error) {
       setFeedback({
@@ -83,7 +49,7 @@ export default function VendorForm({ categories }: { categories: VendorCategory[
   };
 
   return (
-    <form className="form-grid" onSubmit={handleSubmit}>
+    <form key={formKey} className="vendor-form space-y-4" onSubmit={handleSubmit}>
       <input
         type="text"
         name="fax_check"
@@ -92,37 +58,13 @@ export default function VendorForm({ categories }: { categories: VendorCategory[
         aria-hidden="true"
         style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
       />
-      <div className="field">
-        <label htmlFor="vf-category">
-          Vendor Category<span className="required" aria-hidden="true">*</span>
-        </label>
-        <SearchSelect
-          id="vf-category"
-          name="category_id"
-          required
-          placeholder={categories.length ? "Type to search categories" : "Categories could not be loaded. Please refresh."}
-          options={categories.map((c) => ({ value: String(c.id), label: `${c.name} (${c.code})` }))}
-        />
-      </div>
+      <VendorFieldSections categories={categories} />
 
-      {VENDOR_SECTIONS.map((section) => (
-        <fieldset className="form-group" key={section.title}>
-          <legend>{section.title}</legend>
-          <div className="form-row">
-            {section.fields.map((field) => (
-              <Field field={field} key={field.key} />
-            ))}
-          </div>
-        </fieldset>
-      ))}
-
-      <div>
-        <button className="btn btn--brand btn--lg" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Sending..." : "Submit registration"}
-        </button>
-      </div>
+      <button className={buttonCls} type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Sending..." : "Submit registration"}
+      </button>
       {feedback && (
-        <p className={`form-feedback form-feedback--${feedback.type}`} role="status" aria-live="polite">
+        <p className={feedback.type === "success" ? okCls : errorCls} role="status" aria-live="polite">
           {feedback.message}
         </p>
       )}

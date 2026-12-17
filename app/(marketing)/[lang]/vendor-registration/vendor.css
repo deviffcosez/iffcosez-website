@@ -1,0 +1,60 @@
+/*
+  Tailwind for the registration form, so it can use the admin console's fields
+  and dropdown. Utilities only, and only for the files listed: no global reset,
+  and no theme variables, which would override the website's own (--font-sans,
+  --radius-lg, ...).
+*/
+@import "tailwindcss/theme.css" theme(reference inline);
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../../../../components/VendorForm.tsx";
+@source "../../../../components/vendor/VendorFieldSections.tsx";
+@source "../../../../components/admin/CollapsibleSection.tsx";
+@source "../../../../components/admin/emailStyles.ts";
+@source "../../../../node_modules/@buildframe/ui/src/combobox/Combobox.tsx";
+@source "../../../../node_modules/@buildframe/ui/src/primitives/Field.tsx";
+/* A website layout class that Tailwind would otherwise redefine. */
+@source not inline("container");
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+/* The admin console's colours (app/admin/admin.css). */
+@theme inline reference {
+  --color-primary-500: oklch(56% 0.134 151.95);
+  --color-primary-600: #116735;
+
+  --color-bf-surface: var(--bf-surface);
+  --color-bf-surface-alt: var(--bf-surface-alt);
+  --color-bf-ink: var(--bf-ink);
+  --color-bf-copy: var(--bf-copy);
+  --color-bf-muted: var(--bf-muted);
+  --color-bf-line: var(--bf-line);
+  --color-bf-brand: var(--bf-brand);
+  --color-bf-brand-strong: var(--bf-brand);
+  --color-bf-danger: #e5484d;
+  --color-bf-danger-ink: #b4262b;
+}
+
+/* For @buildframe/ui's dropdown; the website's tokens follow its dark mode. */
+:root {
+  --bf-surface: var(--color-surface);
+  --bf-surface-alt: var(--color-surface-muted);
+  --bf-ink: var(--color-heading);
+  --bf-copy: var(--color-text);
+  --bf-muted: #64748b;
+  --bf-line: var(--color-border);
+  --bf-brand: #116735;
+  --bf-shadow-pop: var(--shadow-lg);
+}
+
+/* The little of Tailwind's reset these controls need. :where() keeps it weaker
+   than any utility class. */
+:where(.vendor-form) :where(button) { margin: 0; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+:where(.vendor-form) :where(input, textarea) { margin: 0; font-family: inherit; }
+ul[role="listbox"] { margin: 0; list-style: none; }
+ul[role="listbox"] li { margin: 0; }

@@ -1,48 +1,15 @@
 'use client';
 
-import { Combobox } from '@buildframe/ui';
 import { useActionState, useState, useTransition } from 'react';
 import { Store, Loader2, Trash2 } from 'lucide-react';
 import { deleteVendor, saveVendor } from '@/app/admin/(protected)/vendors/actions';
-import { VENDOR_SECTIONS, type Vendor, type VendorCategory, type VendorField } from '@/lib/vendorFields';
+import { VendorFieldSections } from '@/components/vendor/VendorFieldSections';
+import type { Vendor, VendorCategory } from '@/lib/vendorFields';
 import { AdminPageHeader } from './AdminPageHeader';
-import { CollapsibleSection } from './CollapsibleSection';
 import { submitWithoutReset } from './submitWithoutReset';
-import { buttonCls, errorCls, inputCls, labelCls, okCls } from './emailStyles';
+import { buttonCls, errorCls, okCls } from './emailStyles';
 
 const FORM_ID = 'vendor-form';
-
-function Field({ field, value = '' }: { field: VendorField; value?: string }) {
-  return (
-    <div className={field.type === 'textarea' ? 'sm:col-span-2' : undefined}>
-      <label className={labelCls} htmlFor={field.key}>
-        {field.label}
-        {field.required && ' *'}
-      </label>
-      {field.options ? (
-        <Combobox
-          id={field.key}
-          name={field.key}
-          defaultValue={value}
-          emptyLabel="Not set"
-          options={field.options.map((o) => ({ value: o, label: o }))}
-        />
-      ) : field.type === 'textarea' ? (
-        <textarea id={field.key} name={field.key} rows={3} defaultValue={value} className={inputCls} />
-      ) : (
-        <input
-          id={field.key}
-          name={field.key}
-          type={field.type ?? 'text'}
-          step={field.type === 'number' ? 'any' : undefined}
-          required={field.required}
-          defaultValue={value}
-          className={inputCls}
-        />
-      )}
-    </div>
-  );
-}
 
 export function VendorForm({ vendor, categories }: { vendor: Vendor; categories: VendorCategory[] }) {
   const [state, formAction, pending] = useActionState(saveVendor, { error: null });
@@ -86,24 +53,7 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
           {(state.error || deleteError) && <p className={errorCls}>{state.error || deleteError}</p>}
           {state.message && !pending && <p className={okCls}>{state.message}</p>}
 
-          <CollapsibleSection title="Category">
-            <Combobox
-              id="category_id"
-              name="category_id"
-              defaultValue={String(vendor.category_id)}
-              options={categories.map((c) => ({ value: String(c.id), label: `${c.name} (${c.code})` }))}
-            />
-          </CollapsibleSection>
-
-          {VENDOR_SECTIONS.map((section) => (
-            <CollapsibleSection title={section.title} key={section.title}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {section.fields.map((field) => (
-                  <Field field={field} value={vendor.fields[field.key]} key={field.key} />
-                ))}
-              </div>
-            </CollapsibleSection>
-          ))}
+          <VendorFieldSections categories={categories} categoryId={vendor.category_id} values={vendor.fields} />
         </form>
       </div>
     </>

@@ -8,12 +8,88 @@ export interface VendorField {
   type?: 'email' | 'tel' | 'url' | 'number' | 'textarea';
   required?: boolean;
   options?: readonly string[];
+  // What an option reads as, where that differs from the stored value.
+  optionLabels?: Record<string, string>;
   defaultValue?: string;
   // Stored in capitals (GSTIN, PAN, IFSC).
   upper?: boolean;
   pattern?: string;
   hint?: string;
 }
+
+const COUNTRIES = [
+  'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda',
+  'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas',
+  'Bahrain', 'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize',
+  'Benin', 'Bhutan', 'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil',
+  'Brunei', 'Bulgaria', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia',
+  'Cameroon', 'Canada', 'Central African Republic', 'Chad', 'Chile', 'China',
+  'Colombia', 'Comoros', 'Congo', 'Costa Rica', 'Croatia', 'Cuba',
+  'Cyprus', 'Czechia', 'Democratic Republic of the Congo', 'Denmark', 'Djibouti', 'Dominica',
+  'Dominican Republic', 'Ecuador', 'Egypt', 'El Salvador', 'Equatorial Guinea', 'Eritrea',
+  'Estonia', 'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France',
+  'Gabon', 'Gambia', 'Georgia', 'Germany', 'Ghana', 'Greece',
+  'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti',
+  'Honduras', 'Hong Kong', 'Hungary', 'Iceland', 'India', 'Indonesia',
+  'Iran', 'Iraq', 'Ireland', 'Israel', 'Italy', 'Ivory Coast',
+  'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kiribati',
+  'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon', 'Lesotho',
+  'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar',
+  'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands',
+  'Mauritania', 'Mauritius', 'Mexico', 'Micronesia', 'Moldova', 'Monaco',
+  'Mongolia', 'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia',
+  'Nauru', 'Nepal', 'Netherlands', 'New Zealand', 'Nicaragua', 'Niger',
+  'Nigeria', 'North Korea', 'North Macedonia', 'Norway', 'Oman', 'Pakistan',
+  'Palau', 'Palestine', 'Panama', 'Papua New Guinea', 'Paraguay', 'Peru',
+  'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania', 'Russia',
+  'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines', 'Samoa', 'San Marino',
+  'Sao Tome and Principe', 'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone',
+  'Singapore', 'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa',
+  'South Korea', 'South Sudan', 'Spain', 'Sri Lanka', 'Sudan', 'Suriname',
+  'Sweden', 'Switzerland', 'Syria', 'Taiwan', 'Tajikistan', 'Tanzania',
+  'Thailand', 'Timor-Leste', 'Togo', 'Tonga', 'Trinidad and Tobago', 'Tunisia',
+  'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda', 'Ukraine', 'United Arab Emirates',
+  'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City',
+  'Venezuela', 'Vietnam', 'Yemen', 'Zambia', 'Zimbabwe',
+];
+
+const CURRENCIES: Record<string, string> = {
+  INR: 'INR - Indian Rupee',
+  USD: 'USD - US Dollar',
+  EUR: 'EUR - Euro',
+  GBP: 'GBP - British Pound',
+  AED: 'AED - UAE Dirham',
+  AUD: 'AUD - Australian Dollar',
+  BDT: 'BDT - Bangladeshi Taka',
+  BHD: 'BHD - Bahraini Dinar',
+  BRL: 'BRL - Brazilian Real',
+  CAD: 'CAD - Canadian Dollar',
+  CHF: 'CHF - Swiss Franc',
+  CNY: 'CNY - Chinese Yuan',
+  DKK: 'DKK - Danish Krone',
+  EGP: 'EGP - Egyptian Pound',
+  HKD: 'HKD - Hong Kong Dollar',
+  IDR: 'IDR - Indonesian Rupiah',
+  JPY: 'JPY - Japanese Yen',
+  KRW: 'KRW - South Korean Won',
+  KWD: 'KWD - Kuwaiti Dinar',
+  LKR: 'LKR - Sri Lankan Rupee',
+  MYR: 'MYR - Malaysian Ringgit',
+  NOK: 'NOK - Norwegian Krone',
+  NPR: 'NPR - Nepalese Rupee',
+  NZD: 'NZD - New Zealand Dollar',
+  OMR: 'OMR - Omani Rial',
+  PHP: 'PHP - Philippine Peso',
+  QAR: 'QAR - Qatari Riyal',
+  RUB: 'RUB - Russian Ruble',
+  SAR: 'SAR - Saudi Riyal',
+  SEK: 'SEK - Swedish Krona',
+  SGD: 'SGD - Singapore Dollar',
+  THB: 'THB - Thai Baht',
+  TRY: 'TRY - Turkish Lira',
+  VND: 'VND - Vietnamese Dong',
+  ZAR: 'ZAR - South African Rand',
+};
 
 export const VENDOR_SECTIONS: { title: string; fields: VendorField[] }[] = [
   {
@@ -22,7 +98,7 @@ export const VENDOR_SECTIONS: { title: string; fields: VendorField[] }[] = [
       { key: 'vendor_name', label: 'Vendor Name', required: true },
       { key: 'company_name', label: 'Company Name' },
       { key: 'source_of_supply', label: 'Source Of Supply', hint: 'State you supply from' },
-      { key: 'currency_code', label: 'Currency Code', defaultValue: 'INR', upper: true },
+      { key: 'currency_code', label: 'Currency Code', defaultValue: 'INR', options: Object.keys(CURRENCIES), optionLabels: CURRENCIES },
       { key: 'website', label: 'Website' },
     ],
   },
@@ -68,7 +144,7 @@ export const VENDOR_SECTIONS: { title: string; fields: VendorField[] }[] = [
       { key: 'billing_street2', label: 'Billing Street 2' },
       { key: 'billing_city', label: 'Billing City' },
       { key: 'billing_state', label: 'Billing State' },
-      { key: 'billing_country', label: 'Billing Country', defaultValue: 'India' },
+      { key: 'billing_country', label: 'Billing Country', defaultValue: 'India', options: COUNTRIES },
       { key: 'billing_code', label: 'Billing Code (PIN)' },
       { key: 'billing_phone', label: 'Billing Phone', type: 'tel' },
       { key: 'billing_fax', label: 'Billing Fax' },
