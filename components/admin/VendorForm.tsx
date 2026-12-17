@@ -6,6 +6,7 @@ import { deleteVendor, saveVendor } from '@/app/admin/(protected)/vendors/action
 import { VendorFieldSections } from '@/components/vendor/VendorFieldSections';
 import type { Vendor, VendorCategory } from '@/lib/vendorFields';
 import { AdminPageHeader } from './AdminPageHeader';
+import { ConfirmDialog } from './ConfirmDialog';
 import { submitWithoutReset } from './submitWithoutReset';
 import { buttonCls, errorCls, okCls } from './emailStyles';
 
@@ -15,10 +16,13 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
   const [state, formAction, pending] = useActionState(saveVendor, { error: null });
   const [deleting, startDelete] = useTransition();
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const remove = () => {
-    if (!window.confirm(`Delete ${vendor.fields.vendor_name}?`)) return;
-    startDelete(async () => setDeleteError((await deleteVendor(vendor.id))?.error ?? null));
+    startDelete(async () => {
+      setDeleteError((await deleteVendor(vendor.id))?.error ?? null);
+      setConfirmOpen(false);
+    });
   };
 
   return (
@@ -31,7 +35,7 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
           <>
             <button
               type="button"
-              onClick={remove}
+              onClick={() => setConfirmOpen(true)}
               disabled={deleting}
               aria-label="Delete vendor"
               title="Delete vendor"
@@ -56,6 +60,17 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
           <VendorFieldSections categories={categories} categoryId={vendor.category_id} values={vendor.fields} />
         </form>
       </div>
+
+      {confirmOpen && (
+        <ConfirmDialog
+          title="Delete this vendor?"
+          message={`${vendor.fields.vendor_name} will be removed from the vendors list. It cannot be restored from this panel.`}
+          confirmLabel="Delete Vendor"
+          pending={deleting}
+          onConfirm={remove}
+          onCancel={() => setConfirmOpen(false)}
+        />
+      )}
     </>
   );
 }
