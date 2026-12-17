@@ -2,6 +2,23 @@
 // Vendor Category is a column of its own). Shared by the public registration
 // form, POST /api/vendors and the admin screens. Each key is a column of
 // website_vendors: a new field needs a column and the vendor functions updated.
+interface Rule {
+  test: (value: string) => boolean;
+  message: string;
+}
+
+const matches = (pattern: RegExp, message: string): Rule => ({ test: (v) => pattern.test(v), message });
+
+// Digits with the usual separators; `min` to 15 digits, as in E.164.
+const phone = (min: number): Rule => ({
+  test: (v) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= min && v.replace(/\D/g, '').length <= 15,
+  message: `must be ${min} to 15 digits (spaces, +, - and brackets allowed)`,
+});
+
+const personName = matches(/^\p{L}[\p{L}\p{M} .'-]*$/u, "can only have letters, spaces, . ' and -");
+const placeName = matches(/^\p{L}[\p{L}\p{M} .'()&-]*$/u, 'can only have letters and spaces');
+const businessName: Rule = { test: (v) => v.length >= 2 && /\p{L}/u.test(v), message: 'must be at least 2 characters and include a letter' };
+
 export interface VendorField {
   key: string;
   label: string;
@@ -13,7 +30,9 @@ export interface VendorField {
   defaultValue?: string;
   // Stored in capitals (GSTIN, PAN, IFSC).
   upper?: boolean;
-  pattern?: string;
+  // Format check, and what to say when it fails. See fieldProblem.
+  rule?: Rule;
+  maxLength?: number;
   hint?: string;
 }
 
@@ -95,22 +114,22 @@ export const VENDOR_SECTIONS: { title: string; fields: VendorField[] }[] = [
   {
     title: 'Vendor details',
     fields: [
-      { key: 'vendor_name', label: 'Vendor Name', required: true },
-      { key: 'company_name', label: 'Company Name' },
-      { key: 'source_of_supply', label: 'Source Of Supply', hint: 'State you supply from' },
+      { key: 'vendor_name', rule: businessName, label: 'Vendor Name', required: true },
+      { key: 'company_name', rule: businessName, label: 'Company Name' },
+      { key: 'source_of_supply', rule: placeName, maxLength: 60, label: 'Source Of Supply', hint: 'State you supply from' },
       { key: 'currency_code', label: 'Currency Code', defaultValue: 'INR', options: Object.keys(CURRENCIES), optionLabels: CURRENCIES },
-      { key: 'website', label: 'Website' },
+      { key: 'website', rule: matches(/^(https?:\/\/)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(:\d{2,5})?([/?#]\S*)?$/i, 'must be a web address such as www.company.com'), label: 'Website' },
     ],
   },
   {
     title: 'Contact person',
     fields: [
       { key: 'salutation', label: 'Salutation', options: ['Mr.', 'Mrs.', 'Ms.', 'Dr.'] },
-      { key: 'first_name', label: 'First Name', required: true },
-      { key: 'last_name', label: 'Last Name' },
-      { key: 'email', label: 'Email ID', type: 'email', required: true },
-      { key: 'phone', label: 'Phone', type: 'tel' },
-      { key: 'mobile_phone', label: 'Mobile Phone', type: 'tel', required: true },
+      { key: 'first_name', rule: personName, maxLength: 60, label: 'First Name', required: true },
+      { key: 'last_name', rule: personName, maxLength: 60, label: 'Last Name' },
+      { key: 'email', rule: matches(/^[^\s@]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i, 'must be an email address such as name@company.com'), label: 'Email ID', type: 'email', required: true },
+      { key: 'phone', rule: phone(6), maxLength: 20, label: 'Phone', type: 'tel' },
+      { key: 'mobile_phone', rule: phone(10), maxLength: 20, label: 'Mobile Phone', type: 'tel', required: true },
     ],
   },
   {
@@ -129,40 +148,40 @@ export const VENDOR_SECTIONS: { title: string; fields: VendorField[] }[] = [
           'Deemed Export',
         ],
       },
-      { key: 'gstin', label: 'GSTIN', upper: true, pattern: '[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z][0-9A-Za-z]{3}', hint: '15 characters' },
-      { key: 'pan', label: 'PAN Number', upper: true, pattern: '[A-Za-z]{5}[0-9]{4}[A-Za-z]', hint: 'e.g. ABCDE1234F' },
+      { key: 'gstin', label: 'GSTIN', upper: true, rule: matches(/^\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]{3}$/, 'must be 15 characters, such as 37ABCDE1234F1Z5'), maxLength: 15, hint: '15 characters' },
+      { key: 'pan', label: 'PAN Number', upper: true, rule: matches(/^[A-Z]{5}\d{4}[A-Z]$/, 'must be 10 characters, such as ABCDE1234F'), maxLength: 10, hint: 'e.g. ABCDE1234F' },
       { key: 'tds_name', label: 'TDS Name' },
-      { key: 'tds_section_code', label: 'TDS Section Code' },
+      { key: 'tds_section_code', rule: matches(/^[0-9A-Z][0-9A-Z ()/-]{1,19}$/i, 'must be a section code such as 194C'), maxLength: 20, label: 'TDS Section Code' },
       { key: 'tds_percentage', label: 'TDS Percentage', type: 'number' },
     ],
   },
   {
     title: 'Billing address',
     fields: [
-      { key: 'billing_attention', label: 'Billing Attention' },
+      { key: 'billing_attention', maxLength: 100, label: 'Billing Attention' },
       { key: 'billing_address', label: 'Billing Address', type: 'textarea' },
       { key: 'billing_street2', label: 'Billing Street 2' },
-      { key: 'billing_city', label: 'Billing City' },
-      { key: 'billing_state', label: 'Billing State' },
+      { key: 'billing_city', rule: placeName, maxLength: 60, label: 'Billing City' },
+      { key: 'billing_state', rule: placeName, maxLength: 60, label: 'Billing State' },
       { key: 'billing_country', label: 'Billing Country', defaultValue: 'India', options: COUNTRIES },
-      { key: 'billing_code', label: 'Billing Code (PIN)' },
-      { key: 'billing_phone', label: 'Billing Phone', type: 'tel' },
-      { key: 'billing_fax', label: 'Billing Fax' },
+      { key: 'billing_code', rule: matches(/^[A-Za-z0-9][A-Za-z0-9 -]{1,8}[A-Za-z0-9]$/, 'must be 3 to 10 letters or digits'), maxLength: 10, label: 'Billing Code (PIN)' },
+      { key: 'billing_phone', rule: phone(6), maxLength: 20, label: 'Billing Phone', type: 'tel' },
+      { key: 'billing_fax', rule: phone(6), maxLength: 20, label: 'Billing Fax' },
     ],
   },
   {
     title: 'Bank details',
     fields: [
       { key: 'bank_name', label: 'Bank Name' },
-      { key: 'bank_account_number', label: 'Bank Account Number', pattern: '[0-9A-Za-z]{6,34}' },
-      { key: 'beneficiary', label: 'Beneficiary' },
-      { key: 'ifsc', label: 'IFSC Number', upper: true, pattern: '[A-Za-z]{4}0[0-9A-Za-z]{6}', hint: 'e.g. SBIN0001234' },
+      { key: 'bank_account_number', label: 'Bank Account Number', rule: matches(/^[0-9A-Za-z]{6,34}$/, 'must be 6 to 34 digits or letters, without spaces'), maxLength: 34 },
+      { key: 'beneficiary', rule: businessName, label: 'Beneficiary' },
+      { key: 'ifsc', label: 'IFSC Number', upper: true, rule: matches(/^[A-Z]{4}0[0-9A-Z]{6}$/, 'must be 11 characters, such as SBIN0001234'), maxLength: 11, hint: 'e.g. SBIN0001234' },
     ],
   },
   {
     title: 'MSME registration',
     fields: [
-      { key: 'msme_number', label: 'MSME Registration Number', upper: true },
+      { key: 'msme_number', label: 'MSME Registration Number', upper: true, rule: matches(/^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/, 'must be an Udyam number, such as UDYAM-AP-01-0000001'), maxLength: 19, hint: 'UDYAM-AP-01-0000001' },
       { key: 'msme_type', label: 'MSME Registration Type', options: ['Micro', 'Small', 'Medium'] },
     ],
   },
@@ -200,20 +219,31 @@ export function cleanVendorData(source: Record<string, unknown>): Record<string,
   return data;
 }
 
-// The first problem with the values, or null. The browser checks the same
-// rules; this covers posts that skip the form.
+// What is wrong with one field's value, or null. The one set of rules for the
+// website form, the admin form and the server.
+export function fieldProblem(field: VendorField, raw: string): string | null {
+  const value = field.upper ? raw.trim().toUpperCase() : raw.trim();
+  if (!value) return field.required ? `${field.label} is required` : null;
+  if (value.length > maxLengthOf(field)) return `${field.label} is too long`;
+  if (field.options && !field.options.includes(value)) return `${field.label} is not valid`;
+  if (field.type === 'number' && !(Number(value) >= 0 && Number(value) <= 100)) return `${field.label} must be 0 to 100`;
+  if (field.rule && !field.rule.test(value)) return `${field.label} ${field.rule.message}`;
+  return null;
+}
+
+export const maxLengthOf = (field: VendorField) => field.maxLength ?? (field.type === 'textarea' ? 500 : 200);
+
+// The first problem with a whole registration, or null. `data` is what
+// cleanVendorData returned.
 export function vendorProblem(data: Record<string, string>): string | null {
   for (const field of VENDOR_FIELDS) {
-    const value = data[field.key];
-    if (!value) {
-      if (field.required) return `${field.label} is required`;
-      continue;
-    }
-    if (value.length > (field.type === 'textarea' ? 500 : 200)) return `${field.label} is too long`;
-    if (field.pattern && !new RegExp(`^(?:${field.pattern})$`).test(value)) return `${field.label} is not valid`;
-    if (field.options && !field.options.includes(value)) return `${field.label} is not valid`;
-    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return `${field.label} is not valid`;
-    if (field.type === 'number' && !(Number(value) >= 0 && Number(value) <= 100)) return `${field.label} must be 0 to 100`;
+    const problem = fieldProblem(field, data[field.key] ?? '');
+    if (problem) return problem;
+  }
+  // Checks that need two fields. A GSTIN holds the PAN in characters 3 to 12.
+  if (data.gstin && data.pan && data.gstin.slice(2, 12) !== data.pan) return 'PAN Number does not match the GSTIN';
+  if (data.billing_country === 'India' && data.billing_code && !/^[1-9]\d{5}$/.test(data.billing_code.replace(' ', ''))) {
+    return 'Billing Code (PIN) must be 6 digits for India';
   }
   return null;
 }

@@ -1,14 +1,76 @@
 'use client';
 
 import { Combobox } from '@buildframe/ui';
+import { useEffect, useRef, useState } from 'react';
 import { CollapsibleSection } from '@/components/admin/CollapsibleSection';
 import { inputCls, labelCls } from '@/components/admin/emailStyles';
-import { VENDOR_SECTIONS, type VendorCategory, type VendorField } from '@/lib/vendorFields';
+import { VENDOR_SECTIONS, fieldProblem, maxLengthOf, type VendorCategory, type VendorField } from '@/lib/vendorFields';
 
 // The vendor form's fields, shared by the website's registration page and
 // Admin > Vendors so the two look and behave the same.
 
 const Required = () => <span className="text-red-500">&nbsp;*</span>;
+
+// A typed field, checked as the person leaves it. setCustomValidity makes the
+// form refuse to submit while the value is wrong.
+function TextField({ field, id, value }: { field: VendorField; id: string; value: string }) {
+  const [error, setError] = useState<string | null>(null);
+  const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
+
+  const check = () => {
+    const input = ref.current;
+    if (!input) return null;
+    // A number input reports "" for text it cannot read.
+    const problem = input.validity.badInput ? `${field.label} must be a number` : fieldProblem(field, input.value);
+    input.setCustomValidity(problem ?? '');
+    return problem;
+  };
+  // A saved value may predate a rule.
+  useEffect(() => {
+    check();
+  });
+
+  const props = {
+    ref,
+    id,
+    name: field.key,
+    required: field.required,
+    placeholder: field.hint,
+    defaultValue: value,
+    className: `${inputCls}${error ? ' border-red-500!' : ''}`,
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': error ? `${id}-error` : undefined,
+    onBlur: () => setError(check()),
+    // While typing, only take an error away; do not nag halfway through.
+    onChange: () => {
+      if (!check()) setError(null);
+    },
+    onInvalid: () => setError(check()),
+  };
+
+  return (
+    <>
+      {field.type === 'textarea' ? (
+        <textarea {...props} rows={3} maxLength={maxLengthOf(field)} />
+      ) : (
+        <input
+          {...props}
+          type={field.type ?? 'text'}
+          inputMode={field.key === 'website' ? 'url' : undefined}
+          maxLength={field.type === 'number' ? undefined : maxLengthOf(field)}
+          min={field.type === 'number' ? 0 : undefined}
+          max={field.type === 'number' ? 100 : undefined}
+          step={field.type === 'number' ? 'any' : undefined}
+        />
+      )}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-xs text-red-500">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
 
 function Field({ field, value }: { field: VendorField; value: string }) {
   const id = `vf-${field.key}`;
@@ -27,24 +89,8 @@ function Field({ field, value }: { field: VendorField; value: string }) {
           emptyLabel="Not set"
           options={field.options.map((o) => ({ value: o, label: field.optionLabels?.[o] ?? o }))}
         />
-      ) : field.type === 'textarea' ? (
-        <textarea id={id} name={field.key} rows={3} maxLength={500} defaultValue={value} className={inputCls} />
       ) : (
-        <input
-          id={id}
-          name={field.key}
-          type={field.type ?? 'text'}
-          required={field.required}
-          pattern={field.pattern}
-          placeholder={field.hint}
-          title={field.hint}
-          maxLength={field.type === 'number' ? undefined : 200}
-          min={field.type === 'number' ? 0 : undefined}
-          max={field.type === 'number' ? 100 : undefined}
-          step={field.type === 'number' ? 'any' : undefined}
-          defaultValue={value}
-          className={inputCls}
-        />
+        <TextField field={field} id={id} value={value} />
       )}
     </div>
   );

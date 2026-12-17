@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { buttonCls, errorCls, okCls } from "@/components/admin/emailStyles";
 import { VendorFieldSections } from "@/components/vendor/VendorFieldSections";
-import type { VendorCategory } from "@/lib/vendorFields";
+import { cleanVendorData, vendorProblem, type VendorCategory } from "@/lib/vendorFields";
 
 const SENT = "Thank you. Your registration has been received.";
 
@@ -21,6 +21,13 @@ export default function VendorForm({ categories }: { categories: VendorCategory[
     if (fax_check) {
       setFormKey((k) => k + 1);
       setFeedback({ type: "success", message: SENT });
+      return;
+    }
+
+    // Catches what spans two fields (PAN and GSTIN, PIN and country).
+    const problem = vendorProblem(cleanVendorData(data));
+    if (problem) {
+      setFeedback({ type: "error", message: problem });
       return;
     }
 
