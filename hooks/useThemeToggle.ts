@@ -8,7 +8,7 @@ import React from 'react';
 // sidebar's profile-menu toggle (used everywhere post-login) share one
 // implementation instead of each keeping its own copy.
 export function useThemeToggle() {
-  const [darkMode, setDarkMode] = React.useState(true);
+  const [darkMode, setDarkMode] = React.useState(false);
 
   React.useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

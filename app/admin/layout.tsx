@@ -29,8 +29,8 @@ const THEME_INIT_SCRIPT = `
 (function () {
   try {
     var saved = localStorage.getItem('iksez_admin_theme');
-    var isDark = saved ? saved === 'dark' : true;
-    if (isDark) document.documentElement.classList.add('dark');
+    // Light unless the admin has switched to dark.
+    if (saved === 'dark') document.documentElement.classList.add('dark');
   } catch (e) {}
 })();
 `;
