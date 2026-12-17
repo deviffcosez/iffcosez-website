@@ -268,11 +268,11 @@
 .nav__submenu a.is-active { color: var(--color-link); font-weight: 600; }
 .nav__caret--side { transform: rotate(-90deg); }
 .nav__submenu--flyout { top: -.45rem; left: calc(100% + .45rem); transform: translateX(-6px); }
-.nav__item:nth-last-child(-n+2) .nav__submenu--flyout { left: auto; right: calc(100% + .45rem); transform: translateX(6px); }
+.nav__item:nth-last-child(-n+3) .nav__submenu--flyout { left: auto; right: calc(100% + .45rem); transform: translateX(6px); }
 /* Invisible bridge over the gap, so moving the pointer from the entry to
    the flyout doesn't close it. */
 .nav__submenu--flyout::before { content: ""; position: absolute; top: 0; bottom: 0; width: .5rem; right: 100%; }
-.nav__item:nth-last-child(-n+2) .nav__submenu--flyout::before { right: auto; left: 100%; }
+.nav__item:nth-last-child(-n+3) .nav__submenu--flyout::before { right: auto; left: 100%; }
 .nav__subitem:hover > .nav__submenu--flyout,
 .nav__subitem:focus-within > .nav__submenu--flyout { opacity: 1; visibility: visible; transform: translateX(0); }
 
@@ -369,7 +369,7 @@
   .nav__item.is-expanded > .nav__link .nav__caret { transform: rotate(180deg); }
   .nav__submenu--flyout { display: none; padding-bottom: .2rem; transform: none; }
   .nav__submenu--flyout::before { display: none; }
-  .nav__item:nth-last-child(-n+2) .nav__submenu--flyout { transform: none; }
+  .nav__item:nth-last-child(-n+3) .nav__submenu--flyout { transform: none; }
   .nav__subitem.is-expanded > .nav__submenu--flyout { display: block; }
   .nav__caret--side { transform: none; }
   .nav__subitem.is-expanded > a .nav__caret--side { transform: rotate(180deg); }
