@@ -35,6 +35,13 @@ export default function ContactForm() {
     const investorDetails: Record<string, string> = {};
     if (isInvestor) for (const field of INVESTOR_FIELDS) investorDetails[field.name] = v(field.name);
 
+    // Honeypot filled in: a bot. Show success and send nothing.
+    if (v("fax_number")) {
+      form.reset();
+      setFeedback({ type: "success", message: "Thank you. Your message has been sent successfully." });
+      return;
+    }
+
     setFeedback(null);
     setIsSubmitting(true);
 
@@ -93,6 +100,14 @@ export default function ContactForm() {
           </div>
         </div>
       </div>
+      <input
+        type="text"
+        name="fax_number"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+      />
       <div className="form-row form-row--3">
         <div className="field">
           <label htmlFor="cf-name">

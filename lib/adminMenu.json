@@ -22,7 +22,9 @@
       { "name": "Testimonial", "route": "/admin/testimonials", "icon": "Quote" },
       { "name": "Leads", "route": "/admin/leads", "icon": "Users" },
       { "name": "Tickets", "route": "/admin/tickets", "icon": "LifeBuoy" },
-      { "name": "Media", "route": "/admin/media", "icon": "Image" }
+      { "name": "Media", "route": "/admin/media", "icon": "Image" },
+      { "name": "Email Templates", "route": "/admin/email-templates", "icon": "Mail" },
+      { "name": "Email Providers", "route": "/admin/email-providers", "icon": "Send" }
     ]
   },
   {

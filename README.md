@@ -177,3 +177,13 @@ previous site. A handful of Image Gallery entries reference files that were
 already missing from `admin/upload` before this migration (see the comment
 in `app/(marketing)/gallery/page.tsx`) — preserved as-is rather than "fixed", since
 fixing content wasn't in scope.
+
+## Email
+
+Lead and ticket mail is configured in Admin > Email Providers and Admin > Email Templates (code in `lib/email/`).
+
+Setup:
+
+1. Apply `supabase/migrations/20261217090000_email_service.sql`.
+2. Set two server-only variables in Vercel, then redeploy: `SUPABASE_SECRET_KEY` (the project's secret key) and `EMAIL_ENCRYPTION_KEY` (32+ random characters; changing it means re-entering provider secrets).
+3. Add a provider, mark it default, and fill in "To" on the New lead template.

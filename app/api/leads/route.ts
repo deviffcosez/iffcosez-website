@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
+import { rowValues, sendEventEmail } from '@/lib/email/send';
 import { createLead } from '@/lib/publicLeads';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +55,13 @@ export async function POST(request: NextRequest) {
     description: asString(body.description),
     data: isPlainObject(body.data) ? body.data : undefined,
   });
+
+  // Sent after the response, so the visitor does not wait on the mail server.
+  const row = result.is_success ? result.data[0] : undefined;
+  if (row) {
+    const values = rowValues(row, ['first_name', 'last_name', 'company', 'email', 'phone', 'mobile', 'job_title', 'website', 'lead_source', 'description']);
+    after(() => sendEventEmail('lead.created', row.tenant_id, values, row.id));
+  }
 
   return NextResponse.json(result, { status: result.status_code || 200 });
 }
