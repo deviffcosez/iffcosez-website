@@ -46,6 +46,7 @@ const columns: DataTableColumn<NewsEventListRow>[] = [
   },
   {
     key: 'status',
+    choices: true,
     header: 'Status',
     accessor: (item) => statusOf(item),
     render: (item) => {
@@ -72,7 +73,6 @@ const columns: DataTableColumn<NewsEventListRow>[] = [
     header: '',
     accessor: () => '',
     sortable: false,
-    filterable: false,
     render: (item) => (
       <div className="flex items-center justify-end gap-3">
         <Link

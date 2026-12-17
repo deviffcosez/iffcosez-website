@@ -55,6 +55,7 @@ const columns: DataTableColumn<LeadListRow>[] = [
   },
   {
     key: 'lead_source',
+    choices: true,
     header: 'Source',
     accessor: (lead) => lead.lead_source ?? '',
     render: (lead) =>
@@ -66,6 +67,7 @@ const columns: DataTableColumn<LeadListRow>[] = [
   },
   {
     key: 'status',
+    choices: true,
     header: 'Status',
     accessor: (lead) => lead.status,
     render: (lead) => (
@@ -78,6 +80,7 @@ const columns: DataTableColumn<LeadListRow>[] = [
   },
   {
     key: 'rating',
+    choices: true,
     header: 'Rating',
     accessor: (lead) => lead.rating ?? '',
     render: (lead) =>
@@ -104,7 +107,6 @@ const columns: DataTableColumn<LeadListRow>[] = [
     header: '',
     accessor: () => '',
     sortable: false,
-    filterable: false,
     render: (lead) => (
       <div className="flex items-center justify-end gap-3">
         <form action={convertLeadToTicket} onClick={(e) => e.stopPropagation()}>

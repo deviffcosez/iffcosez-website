@@ -37,12 +37,14 @@ const columns: DataTableColumn<BlogListRow>[] = [
   },
   {
     key: 'category',
+    choices: true,
     header: 'Category',
     accessor: (post) => post.category,
     render: (post) => <span className="text-xs text-slate-500">{post.category}</span>,
   },
   {
     key: 'status',
+    choices: true,
     header: 'Status',
     accessor: (post) => statusOf(post),
     render: (post) => {
@@ -69,7 +71,6 @@ const columns: DataTableColumn<BlogListRow>[] = [
     header: '',
     accessor: () => '',
     sortable: false,
-    filterable: false,
     render: (post) => (
       <div className="flex items-center justify-end gap-3">
         <Link

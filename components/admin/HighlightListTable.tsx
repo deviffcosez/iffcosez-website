@@ -42,6 +42,7 @@ export function HighlightListTable({ highlights }: { highlights: AdminHighlightR
     },
     {
       key: 'media_type',
+      choices: true,
       header: 'Media',
       accessor: (row) => row.media_type,
       render: (row) => (
@@ -63,6 +64,7 @@ export function HighlightListTable({ highlights }: { highlights: AdminHighlightR
     },
     {
       key: 'status',
+      choices: true,
       header: 'Status',
       accessor: (row) => (row.published ? 'Published' : 'Draft'),
       render: (row) => (
@@ -82,7 +84,6 @@ export function HighlightListTable({ highlights }: { highlights: AdminHighlightR
       header: '',
       accessor: () => '',
       sortable: false,
-      filterable: false,
       render: (row) => (
         <div className="flex items-center justify-end gap-3">
           <Link

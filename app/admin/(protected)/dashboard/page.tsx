@@ -7,9 +7,8 @@ import { callRpc } from '@/lib/supabase/rpc';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { ApiIntegrationButton } from '@/components/admin/ApiIntegrationButton';
 import { RefreshButton } from '@/components/admin/RefreshButton';
-import { PageviewsChart } from '@/components/admin/PageviewsChart';
-import { StatTile } from '@/components/admin/StatTile';
-import { RankedList } from '@/components/admin/RankedList';
+import { CountBars, DashCard, StatRow, StatTile } from '@buildframe/ui';
+import { DayTrend } from '@buildframe/ui/charts';
 import { SITE_URL } from '@/lib/siteUrl';
 
 const ANALYTICS_API_RESPONSE_EXAMPLE = `{
@@ -137,17 +136,13 @@ export default async function AdminDashboardPage({
           </p>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <StatTile icon={<Eye className="w-3.5 h-3.5" />} label="Pageviews" value={stats?.total_pageviews ?? 0} />
-          <StatTile
-            icon={<Activity className="w-3.5 h-3.5" />}
-            label="Unique visitors"
-            value={stats?.unique_visitors ?? 0}
-          />
-          <StatTile icon={<UserPlus className="w-3.5 h-3.5" />} label="Leads" value={leadsTotal} />
-          <StatTile icon={<FileText className="w-3.5 h-3.5" />} label="Blog posts" value={blogsTotal} />
-          <StatTile icon={<ImageIcon className="w-3.5 h-3.5" />} label="Media files" value={mediaTotal} />
-        </div>
+        <StatRow>
+          <StatTile icon={<Eye />} label="Pageviews" value={(stats?.total_pageviews ?? 0).toLocaleString('en-IN')} />
+          <StatTile icon={<Activity />} label="Unique visitors" value={(stats?.unique_visitors ?? 0).toLocaleString('en-IN')} />
+          <StatTile icon={<UserPlus />} label="Leads" value={leadsTotal} href="/admin/leads/" />
+          <StatTile icon={<FileText />} label="Blog posts" value={blogsTotal} href="/admin/blogs/" />
+          <StatTile icon={<ImageIcon />} label="Media files" value={mediaTotal} href="/admin/media/" />
+        </StatRow>
 
         {!hasAnalytics ? (
           <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
@@ -164,47 +159,55 @@ export default async function AdminDashboardPage({
           </div>
         ) : (
           <>
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <h2 className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-3">
-                {isCustomRange
-                  ? `Pageviews — ${stats.date_from} to ${stats.date_to}`
-                  : `Pageviews — last ${days} days`}
-              </h2>
-              <PageviewsChart daily={stats.daily} />
+            <DashCard
+              title={
+                isCustomRange
+                  ? `Traffic, ${stats.date_from} to ${stats.date_to}`
+                  : `Traffic, last ${days} days`
+              }
+            >
+              <DayTrend
+                data={stats.daily.map((d) => ({ day: d.day, pageviews: d.pageviews, visitors: d.visitors }))}
+                series={[
+                  { key: 'pageviews', label: 'Pageviews' },
+                  { key: 'visitors', label: 'Visitors' },
+                ]}
+                label="Pageviews and visitors per day"
+              />
+            </DashCard>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              <DashCard title="Top pages">
+                {stats.top_pages.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
+                ) : (
+                  <CountBars rows={stats.top_pages.map((r) => ({ key: r.path, label: r.path, value: r.pageviews }))} />
+                )}
+              </DashCard>
+              <DashCard title="Top referrers">
+                {stats.top_referrers.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
+                ) : (
+                  <CountBars rows={stats.top_referrers.map((r) => ({ key: r.referrer, label: r.referrer, value: r.pageviews }))} />
+                )}
+              </DashCard>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <h2 className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-3">Top pages</h2>
-                <RankedList
-                  items={stats.top_pages.map((p) => ({ label: p.path, count: p.pageviews }))}
-                  emptyMessage="No page data yet."
-                />
-              </div>
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <h2 className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-3">Top referrers</h2>
-                <RankedList
-                  items={stats.top_referrers.map((r) => ({ label: r.referrer, count: r.pageviews }))}
-                  emptyMessage="No referrer data yet."
-                />
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <h2 className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-3">Devices</h2>
-                <RankedList
-                  items={stats.devices.map((d) => ({ label: d.device_type, count: d.count }))}
-                  emptyMessage="No device data yet."
-                />
-              </div>
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <h2 className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-3">Countries</h2>
-                <RankedList
-                  items={stats.countries.map((c) => ({ label: c.country, count: c.count }))}
-                  emptyMessage="No country data yet."
-                />
-              </div>
+              <DashCard title="Devices">
+                {stats.devices.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
+                ) : (
+                  <CountBars rows={stats.devices.map((r) => ({ key: r.device_type, label: r.device_type, value: r.count }))} />
+                )}
+              </DashCard>
+              <DashCard title="Countries">
+                {stats.countries.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
+                ) : (
+                  <CountBars rows={stats.countries.map((r) => ({ key: r.country, label: r.country, value: r.count }))} />
+                )}
+              </DashCard>
             </div>
           </>
         )}

@@ -51,6 +51,7 @@ const columns: DataTableColumn<TestimonialListRow>[] = [
   },
   {
     key: 'rating',
+    choices: true,
     header: 'Rating',
     accessor: (row) => row.rating,
     render: (row) => (
@@ -63,6 +64,7 @@ const columns: DataTableColumn<TestimonialListRow>[] = [
   },
   {
     key: 'status',
+    choices: true,
     header: 'Status',
     accessor: (row) => statusOf(row),
     render: (row) => {
@@ -89,7 +91,6 @@ const columns: DataTableColumn<TestimonialListRow>[] = [
     header: '',
     accessor: () => '',
     sortable: false,
-    filterable: false,
     render: (row) => (
       <div className="flex items-center justify-end">
         <Link

@@ -54,6 +54,7 @@ const columns: DataTableColumn<TicketListRow>[] = [
   },
   {
     key: 'status',
+    choices: true,
     header: 'Status',
     accessor: (ticket) => ticket.status,
     render: (ticket) => (
@@ -66,6 +67,7 @@ const columns: DataTableColumn<TicketListRow>[] = [
   },
   {
     key: 'priority',
+    choices: true,
     header: 'Priority',
     accessor: (ticket) => ticket.priority ?? '',
     render: (ticket) =>
@@ -92,7 +94,6 @@ const columns: DataTableColumn<TicketListRow>[] = [
     header: '',
     accessor: () => '',
     sortable: false,
-    filterable: false,
     render: (ticket) => (
       <div className="text-right">
         <Link
