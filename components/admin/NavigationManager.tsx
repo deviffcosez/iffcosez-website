@@ -302,7 +302,7 @@ export function NavigationManager({ items }: { items: AdminNavItem[] }) {
   const publicPath = draft && draft.kind !== 'link' && draft.slug ? pathOf(draft.parent_id, draft.slug) : null;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(280px,380px)_1fr] items-start">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(280px,380px)_1fr] items-start">
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex flex-col lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] max-h-[70vh]">
         <div className="flex shrink-0 items-center justify-between gap-2 px-1 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
           <div>

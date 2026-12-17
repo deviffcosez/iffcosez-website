@@ -34,7 +34,7 @@ export function AdminPageHeader({ icon, title, subtitle, action }: AdminPageHead
   const { setMobileOpen } = useAdminShell();
 
   return (
-    <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-3 sm:px-6 py-3 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 sm:px-6 py-3 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
       <div className="flex items-center gap-2.5 min-w-0">
         <button
           onClick={() => setMobileOpen(true)}
@@ -52,7 +52,7 @@ export function AdminPageHeader({ icon, title, subtitle, action }: AdminPageHead
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">{action}</div>
+      <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 sm:gap-3">{action}</div>
     </div>
   );
 }

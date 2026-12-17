@@ -176,7 +176,7 @@ export default async function AdminDashboardPage({
               />
             </DashCard>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <DashCard title="Top pages">
                 {stats.top_pages.length === 0 ? (
                   <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
@@ -193,7 +193,7 @@ export default async function AdminDashboardPage({
               </DashCard>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <DashCard title="Devices">
                 {stats.devices.length === 0 ? (
                   <p className="text-xs text-slate-400 py-6 text-center">Nothing in this period.</p>
