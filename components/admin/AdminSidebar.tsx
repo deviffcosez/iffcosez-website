@@ -277,22 +277,31 @@ export function AdminSidebar({ tenant, profile }: { tenant: SidebarTenant; profi
       >
         {/* Tenant block — top left, per fn_get_profile's `tenant` object */}
         <div className="flex items-center gap-2.5 px-3 py-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <div className="w-10 h-9 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
-            {tenant.logoUrl?.startsWith('http') ? (
-              // Per-tenant logo, when one is set (tenant.data.logo_url).
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={tenant.logoUrl} alt={tenant.name} className="w-full h-full object-cover" />
-            ) : (
-              // Falls back to this site's own logo mark (same asset as
-              // Header.tsx) instead of a bare initial letter.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src="/images/logo.webp" alt="" className="w-full h-full object-contain" />
-            )}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-slate-900 dark:text-white truncate">IFFCO Kisan SEZ</p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Wholly Owned Subsidiary of IFFCO</p>
-          </div>
+          {tenant.logoUrl?.startsWith('http') ? (
+            // Per-tenant logo, when one is set (tenant.data.logo_url).
+            <>
+              <div className="w-10 h-9 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={tenant.logoUrl} alt={tenant.name} className="w-full h-full object-cover" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{tenant.name}</p>
+              </div>
+            </>
+          ) : (
+            // Falls back to this site's own logo (same asset as Header.tsx),
+            // which carries the name and subsidiary line itself.
+            <div className="min-w-0 flex-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo.svg"
+                alt="IFFCO Kisan SEZ, Wholly Owned Subsidiary of IFFCO"
+                width={132}
+                height={44}
+                className="dark:bg-white dark:rounded-md dark:p-0.5"
+              />
+            </div>
+          )}
           <button
             onClick={() => setMobileOpen(false)}
             className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"

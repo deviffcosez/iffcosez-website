@@ -7,8 +7,16 @@ import { createClient } from '@/lib/supabase/client';
 import { ThemeToggleButton } from '@/components/admin/ThemeToggleButton';
 
 function IksezLogo() {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/images/logo.webp" alt="" width={54} height={46} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/logo.svg"
+      alt="IFFCO Kisan SEZ, Wholly Owned Subsidiary of IFFCO"
+      width={204}
+      height={68}
+      className="dark:bg-white dark:rounded-md dark:p-1"
+    />
+  );
 }
 
 const FEATURES = [
@@ -36,19 +44,6 @@ const FEATURES = [
 
 // Same name + subtitle lockup as the site header and admin sidebar, reused
 // here since /admin skips the marketing header entirely.
-function Wordmark() {
-  return (
-    <div className="flex flex-col">
-      <span className="font-extrabold text-xl leading-none tracking-tight text-slate-900 dark:text-white">
-        IFFCO Kisan SEZ
-      </span>
-      <span className="text-xs font-semibold mt-1.5 text-slate-500 dark:text-slate-400">
-        Wholly Owned Subsidiary of IFFCO
-      </span>
-    </div>
-  );
-}
-
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = React.useState('');
@@ -89,7 +84,6 @@ export default function AdminLoginPage() {
       <div className="hidden md:flex flex-col justify-center px-16 py-16 flex-1 max-w-[640px] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3 mb-10">
           <IksezLogo />
-          <Wordmark />
         </div>
         <h1 className="text-2xl font-extrabold mb-3 text-slate-900 dark:text-white">Admin Panel</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-12 max-w-sm leading-relaxed">
@@ -115,7 +109,6 @@ export default function AdminLoginPage() {
         <div className="w-full max-w-sm">
           <div className="md:hidden flex flex-col items-center gap-3 mb-8">
             <IksezLogo />
-            <Wordmark />
           </div>
 
           <form

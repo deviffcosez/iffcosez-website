@@ -140,11 +140,7 @@ export default function Header({ lang, common, labels, nav, switcherLabel }: Hea
           <nav className="nav" aria-label="Primary">
             <Link className="brand" href={href("/")} aria-label={common.homeAriaLabel}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo.webp" alt="" width={54} height={46} fetchPriority="high" />
-              <span className="brand__text">
-                <span className="brand__name">{common.brandName}</span>
-                <span className="brand__tag">{common.brandTag}</span>
-              </span>
+              <img src="/images/logo.svg" alt={`${common.brandName}, ${common.brandTag}`} width={168} height={56} fetchPriority="high" />
             </Link>
 
             <ul

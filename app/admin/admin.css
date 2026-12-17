@@ -12,14 +12,14 @@
    the reverse of theme.css's own primary/secondary. Keep in sync with
    theme.css if the brand palette changes. */
 @theme {
-  --color-primary-700: oklch(50.77% 0.1328 152.26);
-  --color-primary-600: oklch(60.29% 0.1645 150.39);
-  --color-primary-500: oklch(66.00% 0.1600 152.15);
-  --color-primary-400: oklch(71.67% 0.1554 153.90);
+  --color-primary-700: oklch(39.00% 0.1005 151.95);
+  --color-primary-600: #116735;
+  --color-primary-500: oklch(56.00% 0.1340 151.95);
+  --color-primary-400: oklch(70.00% 0.1396 151.95);
 
-  --color-secondary-600: oklch(37.75% 0.1559 274.67);
-  --color-secondary-500: oklch(43.40% 0.1680 275.35);
-  --color-secondary-400: oklch(49.14% 0.1803 276.03);
+  --color-secondary-600: #243571;
+  --color-secondary-500: oklch(42.00% 0.1162 268.56);
+  --color-secondary-400: oklch(50.00% 0.1215 268.56);
 }
 
 /* @buildframe/ui controls (dropdowns, date fields, tables), recoloured to the
