@@ -110,6 +110,6 @@ export async function testProvider(id: number, to: string): Promise<FormState> {
   if (!data.providers.some((p) => p.id === id)) return { error: 'Provider not found.' };
 
   const failure = await sendTestEmail(data.tenant_id, id, to);
-  revalidatePath('/admin/email-templates');
+  revalidatePath('/admin/email-log');
   return failure ? { error: failure } : { error: null, message: `Test email sent to ${to}.` };
 }

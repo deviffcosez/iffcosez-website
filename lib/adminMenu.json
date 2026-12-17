@@ -30,7 +30,8 @@
     "icon": "Settings",
     "children": [
       { "name": "Email Providers", "route": "/admin/email-providers", "icon": "Send" },
-      { "name": "Email Templates", "route": "/admin/email-templates", "icon": "Mail" }
+      { "name": "Email Templates", "route": "/admin/email-templates", "icon": "Mail" },
+      { "name": "Email Log", "route": "/admin/email-log", "icon": "ScrollText" }
     ]
   },
   {

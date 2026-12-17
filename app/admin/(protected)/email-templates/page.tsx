@@ -19,7 +19,7 @@ export default async function EmailTemplatesPage() {
         title="Email Templates"
         subtitle="Who receives each email, and what it says."
       />
-      <div className="px-4 sm:px-6 py-6 space-y-6">
+      <div className="px-4 sm:px-6 py-6 space-y-4">
         {error && <p className={errorCls}>{error}</p>}
 
         <div className={`${cardCls} divide-y divide-slate-200 dark:divide-slate-800`}>
@@ -36,40 +36,6 @@ export default async function EmailTemplatesPage() {
               </span>
             </Link>
           ))}
-        </div>
-
-        <div>
-          <h2 className="text-sm font-extrabold mb-2">Recently sent</h2>
-          <div className={`${cardCls} overflow-x-auto`}>
-            <table className="w-full text-left text-xs">
-              <thead className="text-slate-500">
-                <tr>
-                  {['When (IST)', 'Type', 'To', 'Subject', 'Status'].map((h) => (
-                    <th key={h} className="px-4 py-2">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data?.log.map((row) => (
-                  <tr key={row.id} className="border-t border-slate-200 dark:border-slate-800 align-top">
-                    <td className="px-4 py-2 whitespace-nowrap">
-                      {new Date(row.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
-                    </td>
-                    <td className="px-4 py-2">{row.kind}</td>
-                    <td className="px-4 py-2">{row.to_addresses}</td>
-                    <td className="px-4 py-2">{row.subject}</td>
-                    <td className={`px-4 py-2 ${row.status === 'failed' ? 'text-red-500' : 'text-emerald-600'}`}>
-                      {row.status}
-                      {row.error && <span className="block max-w-sm break-words">{row.error}</span>}
-                    </td>
-                  </tr>
-                ))}
-                {!data?.log.length && (
-                  <tr><td colSpan={5} className="px-4 py-3 text-slate-500">Nothing sent yet.</td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </>
