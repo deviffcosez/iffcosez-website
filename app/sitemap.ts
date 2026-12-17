@@ -30,6 +30,7 @@ const staticRoutes = [
   { path: "/business-opportunities/", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/connectivity/", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/contact-us/", priority: 0.7, changeFrequency: "monthly" as const },
+  { path: "/vendor-registration/", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/tenants/", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/media/", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/infrastructure/", priority: 0.8, changeFrequency: "monthly" as const },

@@ -111,6 +111,7 @@ const FALLBACK_NAV: {
   { key: 'customers', href: '/tenants/' },
   { key: 'ecosystems', href: '/eco-systems/' },
   { key: 'contact', href: '/contact-us/' },
+  { key: 'vendorRegistration', href: '/vendor-registration/' },
 ];
 
 export function fallbackHeaderNav(labels: Dictionary['header']['nav'], locale: Locale): HeaderNavItem[] {

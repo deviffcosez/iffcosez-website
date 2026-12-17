@@ -75,7 +75,9 @@ export function EmailTemplateForm({ template, providers }: { template: EmailTemp
           <CollapsibleSection title="Notification">
             <div className="space-y-4">
               <p className="text-xs text-slate-500">
-                Placeholders: {'{{first_name}} {{email}} {{phone}} {{company}} {{subject}} {{description}} {{lead_source}}'}.
+                Placeholders: {template.event_key === 'vendor.created'
+                  ? '{{vendor_name}} {{company_name}} {{category}} {{first_name}} {{email}} {{mobile}} {{city}} {{state}}'
+                  : '{{first_name}} {{email}} {{phone}} {{company}} {{subject}} {{description}} {{lead_source}}'}.
                 {' {{details_table}}'} lists everything that was submitted.
               </p>
               {field('subject', 'Subject', template.subject)}
