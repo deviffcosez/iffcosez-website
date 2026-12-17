@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import SearchSelect from "@/components/SearchSelect";
 import { VENDOR_SECTIONS, type VendorCategory, type VendorField } from "@/lib/vendorFields";
 
 const SENT = "Thank you. Your registration has been received.";
@@ -95,16 +96,13 @@ export default function VendorForm({ categories }: { categories: VendorCategory[
         <label htmlFor="vf-category">
           Vendor Category<span className="required" aria-hidden="true">*</span>
         </label>
-        <select id="vf-category" name="category_id" required defaultValue="">
-          <option value="" disabled>
-            {categories.length ? "Select a category" : "Categories could not be loaded. Please refresh."}
-          </option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name} ({c.code})
-            </option>
-          ))}
-        </select>
+        <SearchSelect
+          id="vf-category"
+          name="category_id"
+          required
+          placeholder={categories.length ? "Type to search categories" : "Categories could not be loaded. Please refresh."}
+          options={categories.map((c) => ({ value: String(c.id), label: `${c.name} (${c.code})` }))}
+        />
       </div>
 
       {VENDOR_SECTIONS.map((section) => (
