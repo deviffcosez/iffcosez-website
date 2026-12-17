@@ -51,7 +51,7 @@ export function AdminDataTable<T>({
     defaultDir: 'asc',
   });
 
-  const result = applyList(rows, query, {
+  const spec: Parameters<typeof applyList<T>>[2] = {
     search: (row) => data.map((c) => text(c.accessor(row))).join(' '),
     sorts: Object.fromEntries(
       sortable.map((c) => [
@@ -65,7 +65,13 @@ export function AdminDataTable<T>({
     filters: Object.fromEntries(
       choices.map((c) => [c.key, (row: T, value: string) => !value || text(c.accessor(row)) === value])
     ),
-  });
+  };
+  // applyList gives no rows for a page past the end (say, after deleting the
+  // only row on the last page), so step back to the last page that has some.
+  let result = applyList(rows, query, spec);
+  if (result.total > 0 && result.rows.length === 0) {
+    result = applyList(rows, { ...query, page: Math.ceil(result.total / query.size) }, spec);
+  }
 
   const filters: DataFilter[] = choices.map((c) => ({
     param: c.key,
