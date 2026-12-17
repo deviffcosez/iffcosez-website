@@ -50,7 +50,7 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const remove = () => {
-    if (!window.confirm(`Delete ${vendor.data.vendor_name}?`)) return;
+    if (!window.confirm(`Delete ${vendor.fields.vendor_name}?`)) return;
     startDelete(async () => setDeleteError((await deleteVendor(vendor.id))?.error ?? null));
   };
 
@@ -58,7 +58,7 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
     <>
       <AdminPageHeader
         icon={<Store className="w-4 h-4" />}
-        title={vendor.data.vendor_name}
+        title={vendor.fields.vendor_name}
         subtitle={`Vendor #${vendor.id} · ${vendor.category}`}
         action={
           <>
@@ -99,7 +99,7 @@ export function VendorForm({ vendor, categories }: { vendor: Vendor; categories:
             <CollapsibleSection title={section.title} key={section.title}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {section.fields.map((field) => (
-                  <Field field={field} value={vendor.data[field.key]} key={field.key} />
+                  <Field field={field} value={vendor.fields[field.key]} key={field.key} />
                 ))}
               </div>
             </CollapsibleSection>

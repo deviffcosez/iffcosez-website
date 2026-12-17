@@ -1,7 +1,7 @@
 // The vendor master template, one entry per column (S. No is the row id and
 // Vendor Category is a column of its own). Shared by the public registration
-// form, POST /api/vendors and the admin screens. Keys are stored in
-// website_vendors.data, so keep them stable.
+// form, POST /api/vendors and the admin screens. Each key is a column of
+// website_vendors: a new field needs a column and the vendor functions updated.
 export interface VendorField {
   key: string;
   label: string;
@@ -105,7 +105,10 @@ export interface Vendor {
   category_id: number;
   category: string;
   category_code: string;
-  data: Record<string, string>;
+  // The filled-in template fields, by column name.
+  fields: Record<string, string>;
+  // Reserved for future custom fields.
+  data: Record<string, unknown>;
   created_at: string;
   updated_at: string | null;
 }

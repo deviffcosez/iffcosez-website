@@ -12,19 +12,19 @@ const columns: DataTableColumn<Vendor>[] = [
   {
     key: 'name',
     header: 'Vendor',
-    accessor: (v) => v.data.vendor_name,
+    accessor: (v) => v.fields.vendor_name,
     render: (v) => (
       <>
-        <div className="font-normal text-slate-700 dark:text-slate-300">{v.data.vendor_name}</div>
-        {v.data.company_name && <div className="text-xs text-slate-400">{v.data.company_name}</div>}
+        <div className="font-normal text-slate-700 dark:text-slate-300">{v.fields.vendor_name}</div>
+        {v.fields.company_name && <div className="text-xs text-slate-400">{v.fields.company_name}</div>}
       </>
     ),
   },
   { key: 'category', header: 'Category', choices: true, accessor: (v) => v.category, render: (v) => muted(v.category) },
-  { key: 'email', header: 'Email', accessor: (v) => v.data.email, render: (v) => muted(v.data.email) },
-  { key: 'mobile', header: 'Mobile', accessor: (v) => v.data.mobile_phone, render: (v) => muted(v.data.mobile_phone) },
-  { key: 'city', header: 'City', accessor: (v) => v.data.billing_city ?? '', render: (v) => muted(v.data.billing_city) },
-  { key: 'gstin', header: 'GSTIN', accessor: (v) => v.data.gstin ?? '', render: (v) => muted(v.data.gstin) },
+  { key: 'email', header: 'Email', accessor: (v) => v.fields.email, render: (v) => muted(v.fields.email) },
+  { key: 'mobile', header: 'Mobile', accessor: (v) => v.fields.mobile_phone, render: (v) => muted(v.fields.mobile_phone) },
+  { key: 'city', header: 'City', accessor: (v) => v.fields.billing_city ?? '', render: (v) => muted(v.fields.billing_city) },
+  { key: 'gstin', header: 'GSTIN', accessor: (v) => v.fields.gstin ?? '', render: (v) => muted(v.fields.gstin) },
   {
     key: 'created_at',
     header: 'Registered',
