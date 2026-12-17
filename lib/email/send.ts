@@ -30,15 +30,23 @@ async function findProvider(client: SupabaseClient, tenantId: number, id: number
   return data as ProviderRow | null;
 }
 
+interface LogEntry {
+  event_key: string;
+  kind: 'notification' | 'acknowledgement' | 'test';
+  reference_id?: number;
+}
+
+// `heldBack` records the mail as not sent, without trying, so it can be resent.
 async function sendAndLog(
   client: SupabaseClient,
   tenantId: number,
   provider: ProviderRow | null,
   message: Message,
-  log: { event_key: string; kind: 'notification' | 'acknowledgement' | 'test'; reference_id?: number }
+  log: LogEntry,
+  heldBack?: string
 ): Promise<string | null> {
-  let failure: string | null = null;
-  try {
+  let failure: string | null = heldBack ?? null;
+  if (!heldBack) try {
     if (!provider) throw new Error('No active email provider (set one as default or pick it on the template)');
     const secrets = Object.fromEntries(Object.entries(provider.secrets).map(([k, v]) => [k, decrypt(v)]));
     await deliver(
@@ -57,12 +65,35 @@ async function sendAndLog(
     subject: message.subject,
     status: failure ? 'failed' : 'sent',
     error: failure,
+    // Kept for the Resend button. A test is simply run again.
+    message: log.kind === 'test' ? null : message,
   });
   if (error) console.error('email_log insert failed:', error.message);
   return failure;
 }
 
 // Limits how much mail a flood of public form posts can trigger.
+const NOTIFICATIONS_PER_HOUR = 20;
+const NOTIFICATIONS_PER_DAY = 60;
+
+// Why a notification must be held back, or undefined to send it. Only mail that
+// went out counts. If the count fails, send: the team should not miss a lead.
+async function notificationHold(client: SupabaseClient, tenantId: number): Promise<string | undefined> {
+  const sentSince = async (hours: number) => {
+    const { count } = await client
+      .from('email_log')
+      .select('id', { count: 'exact', head: true })
+      .eq('tenant_id', tenantId)
+      .eq('kind', 'notification')
+      .eq('status', 'sent')
+      .gte('created_at', new Date(Date.now() - hours * 60 * 60 * 1000).toISOString());
+    return count ?? 0;
+  };
+  const [hour, day] = await Promise.all([sentSince(1), sentSince(24)]);
+  if (hour >= NOTIFICATIONS_PER_HOUR) return `Held back: limit of ${NOTIFICATIONS_PER_HOUR} notifications an hour reached`;
+  if (day >= NOTIFICATIONS_PER_DAY) return `Held back: limit of ${NOTIFICATIONS_PER_DAY} notifications in 24 hours reached`;
+}
+
 async function acknowledgementAllowed(client: SupabaseClient, tenantId: number, address: string): Promise<boolean> {
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const recent = () =>
@@ -118,7 +149,8 @@ export async function sendEventEmail(
           subject: renderText(template.subject, values),
           html: renderHtml(template.body_html, values),
         },
-        { ...log, kind: 'notification' }
+        { ...log, kind: 'notification' },
+        await notificationHold(client, tenantId)
       );
     }
 
@@ -141,6 +173,40 @@ export async function sendEventEmail(
     }
   } catch (error) {
     console.error(`Email for ${eventKey} failed:`, error);
+  }
+}
+
+// Admin "Resend" button. Sends the stored message again with the provider as it
+// is set up now, and logs that as a new row. The caller must already have
+// checked that tenantId is the signed-in admin's.
+export async function resendFromLog(tenantId: number, logId: number): Promise<string | null> {
+  try {
+    const client = db();
+    // Claiming the row first means two clicks cannot send it twice.
+    const { data: row, error } = await client
+      .from('email_log')
+      .update({ resent_at: new Date().toISOString() })
+      .eq('id', logId)
+      .eq('tenant_id', tenantId)
+      .eq('status', 'failed')
+      .is('resent_at', null)
+      .not('message', 'is', null)
+      .select('event_key, kind, reference_id, message')
+      .maybeSingle();
+    if (error) return error.message;
+    if (!row) return 'This email was already resent or cannot be resent.';
+
+    const { data: template } = await client
+      .from('email_templates')
+      .select('provider_id')
+      .eq('tenant_id', tenantId)
+      .eq('event_key', row.event_key)
+      .maybeSingle();
+    const provider = await findProvider(client, tenantId, template?.provider_id ?? null);
+    const { message, ...log } = row as LogEntry & { message: Message };
+    return await sendAndLog(client, tenantId, provider, message, log);
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
   }
 }
 

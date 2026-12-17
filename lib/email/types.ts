@@ -71,11 +71,12 @@ export interface EmailLogRow {
   status: 'sent' | 'failed';
   error: string | null;
   created_at: string;
+  resent_at: string | null;
+  can_resend: boolean;
 }
 
 export interface EmailSettings {
   providers: EmailProvider[];
   templates: EmailTemplate[];
-  log: EmailLogRow[];
   tenant_id: number;
 }

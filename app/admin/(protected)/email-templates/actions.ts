@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { callRpc } from '@/lib/supabase/rpc';
 import { encrypt } from '@/lib/email/crypto';
 import { isEmail, parseAddresses } from '@/lib/email/render';
-import { sendTestEmail } from '@/lib/email/send';
+import { resendFromLog, sendTestEmail } from '@/lib/email/send';
 import { PROVIDERS, type EmailSettings, type ProviderKind } from '@/lib/email/types';
 
 export interface FormState {
@@ -112,4 +112,15 @@ export async function testProvider(id: number, to: string): Promise<FormState> {
   const failure = await sendTestEmail(data.tenant_id, id, to);
   revalidatePath('/admin/email-log');
   return failure ? { error: failure } : { error: null, message: `Test email sent to ${to}.` };
+}
+
+export async function resendEmail(logId: number): Promise<FormState> {
+  const supabase = await createClient();
+  // Admin-checked, and gives the admin's own tenant.
+  const { data, error } = await callRpc<EmailSettings>(supabase, 'fn_get_email_settings');
+  if (error || !data) return { error: error ?? 'Could not check your access.' };
+
+  const failure = await resendFromLog(data.tenant_id, Number(logId));
+  revalidatePath('/admin/email-log');
+  return failure ? { error: failure } : { error: null, message: 'Email sent.' };
 }
