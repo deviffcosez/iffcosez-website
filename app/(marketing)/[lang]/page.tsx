@@ -33,8 +33,8 @@ export default async function Home() {
           the browser fetches the hero before it parses the CSS that uses it as
           a background. Same files and breakpoint as .hero in components.css;
           a browser without AVIF skips these and the CSS picks WebP/JPG. */}
-      <link rel="preload" as="image" href="/images/home_bg-828.avif" type="image/avif" media="(max-width: 828px)" fetchPriority="high" />
-      <link rel="preload" as="image" href="/images/home_bg.avif" type="image/avif" media="(min-width: 829px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/hero-building-640.avif" type="image/avif" media="(max-width: 828px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/hero-building.avif" type="image/avif" media="(min-width: 829px)" fetchPriority="high" />
 
       {/* ================= HERO ================= */}
       <section className="hero">

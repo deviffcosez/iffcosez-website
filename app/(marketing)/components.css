@@ -386,7 +386,10 @@
    3. HERO — home slider
    ========================================================================== */
 .hero {
-  --hero-img: image-set(url("/images/home_bg.avif") type("image/avif"), url("/images/home_bg.webp") type("image/webp"), url("/images/home_bg.jpg") type("image/jpeg"));
+  /* The banner photo. The previous one is still in /images as home_bg.* and
+     home_bg-828.* (swap the file names here and in the 828px rule below, and in
+     the preloads in app/(marketing)/[lang]/page.tsx, to bring it back). */
+  --hero-img: image-set(url("/images/hero-building.avif") type("image/avif"), url("/images/hero-building.webp") type("image/webp"), url("/images/hero-building.jpg") type("image/jpeg"));
   position: relative;
   min-height: 450px;
   display: grid;
@@ -394,13 +397,13 @@
   padding-block: 0;
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--color-navy) 88%, transparent), color-mix(in srgb, var(--color-navy) 55%, transparent) 43%, color-mix(in srgb, var(--color-navy) 8%, transparent) 75%),
-    var(--hero-img) center / cover;
+    var(--hero-img) center 20% / cover;
   color: var(--color-white);
   overflow: hidden;
 }
-/* Phones get a 828px-wide file (46 KB AVIF instead of the 589 KB JPG). */
+/* Phones get a smaller file (32 KB AVIF instead of the 188 KB JPG). */
 @media (max-width: 828px) {
-  .hero { --hero-img: image-set(url("/images/home_bg-828.avif") type("image/avif"), url("/images/home_bg-828.webp") type("image/webp"), url("/images/home_bg.jpg") type("image/jpeg")); }
+  .hero { --hero-img: image-set(url("/images/hero-building-640.avif") type("image/avif"), url("/images/hero-building-640.webp") type("image/webp"), url("/images/hero-building.jpg") type("image/jpeg")); }
 }
 .hero .container { position: relative; z-index: 1; }
 .hero__grid {
