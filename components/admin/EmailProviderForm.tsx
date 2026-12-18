@@ -10,6 +10,7 @@ import {
   type FormState,
 } from '@/app/admin/(protected)/email-templates/actions';
 import { PROVIDERS, type EmailProvider, type ProviderKind } from '@/lib/email/types';
+import { ConfirmDialog } from './ConfirmDialog';
 import { submitWithoutReset } from './submitWithoutReset';
 import { buttonCls, checkCls, errorCls, inputCls, labelCls, okCls } from './emailStyles';
 
@@ -21,6 +22,7 @@ export function EmailProviderForm({ provider }: { provider?: EmailProvider }) {
   const [testTo, setTestTo] = useState('');
   const [other, setOther] = useState<FormState>({ error: null });
   const [busy, startTransition] = useTransition();
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const uid = provider?.id ?? 'new';
 
   const input = (name: string, label: string, value: string, extra: Record<string, unknown> = {}) => (
@@ -112,16 +114,29 @@ export function EmailProviderForm({ provider }: { provider?: EmailProvider }) {
             <button
               type="button"
               disabled={busy}
-              onClick={() => {
-                if (!window.confirm(`Delete the provider "${provider.name}"?`)) return;
-                startTransition(async () => setOther(await deleteProvider(provider.id)));
-              }}
+              onClick={() => setConfirmOpen(true)}
               className="ml-auto text-xs font-bold text-red-500 hover:underline disabled:opacity-60"
             >
               Delete
             </button>
           </div>
         </div>
+      )}
+
+      {provider && confirmOpen && (
+        <ConfirmDialog
+          title="Delete this provider?"
+          message={`"${provider.name}" will be removed. Email templates that use it will fall back to the default provider.`}
+          confirmLabel="Delete Provider"
+          pending={busy}
+          onConfirm={() =>
+            startTransition(async () => {
+              setOther(await deleteProvider(provider.id));
+              setConfirmOpen(false);
+            })
+          }
+          onCancel={() => setConfirmOpen(false)}
+        />
       )}
     </div>
   );

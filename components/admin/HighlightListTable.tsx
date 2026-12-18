@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Pencil, Trash2, Image as ImageIcon, PlayCircle } from 'lucide-react';
+import { ConfirmDialog } from './ConfirmDialog';
 import { AdminDataTable, type DataTableColumn } from './AdminDataTable';
 import { deleteHighlight } from '@/app/admin/(protected)/highlights/actions';
 import type { AdminHighlightRow } from '@/lib/publicHighlights';
@@ -11,13 +12,15 @@ import type { AdminHighlightRow } from '@/lib/publicHighlights';
 export function HighlightListTable({ highlights }: { highlights: AdminHighlightRow[] }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
+  const [toDelete, setToDelete] = useState<AdminHighlightRow | null>(null);
+  const [deleting, startTransition] = useTransition();
 
-  function remove(row: AdminHighlightRow) {
-    if (!window.confirm(`Delete "${row.title}"?`)) return;
+  function remove() {
+    if (!toDelete) return;
     startTransition(async () => {
-      const res = await deleteHighlight(row.id);
+      const res = await deleteHighlight(toDelete.id);
       setError(res.error);
+      setToDelete(null);
       if (!res.error) router.refresh();
     });
   }
@@ -99,7 +102,7 @@ export function HighlightListTable({ highlights }: { highlights: AdminHighlightR
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              remove(row);
+              setToDelete(row);
             }}
             aria-label="Delete"
             title="Delete"
@@ -126,6 +129,16 @@ export function HighlightListTable({ highlights }: { highlights: AdminHighlightR
         exportFileName="highlights"
         emptyMessage="No highlights yet."
       />
+      {toDelete && (
+        <ConfirmDialog
+          title="Delete this highlight?"
+          message={`"${toDelete.title}" will be removed from the home page.`}
+          confirmLabel="Delete Highlight"
+          pending={deleting}
+          onConfirm={remove}
+          onCancel={() => setToDelete(null)}
+        />
+      )}
     </>
   );
 }
