@@ -247,3 +247,18 @@ export function vendorProblem(data: Record<string, string>): string | null {
   }
   return null;
 }
+
+// The export, in the order and with the headings of the vendor master template,
+// so the file can be imported where the template is used.
+export const VENDOR_TEMPLATE_COLUMNS: { header: string; key: string }[] = [
+  ['Vendor Name', 'vendor_name'], ['Source Of Supply', 'source_of_supply'], ['Currency Code', 'currency_code'],
+  ['Company Name', 'company_name'], ['Salutation', 'salutation'], ['First Name', 'first_name'], ['Last Name', 'last_name'],
+  ['EmailID', 'email'], ['Phone', 'phone'], ['MobilePhone', 'mobile_phone'], ['Website', 'website'],
+  ['GST Treatment', 'gst_treatment'], ['GST Identification Number (GSTIN)', 'gstin'], ['PAN Number', 'pan'],
+  ['Billing Attention', 'billing_attention'], ['Billing Address', 'billing_address'], ['Billing Street2', 'billing_street2'],
+  ['Billing City', 'billing_city'], ['Billing State', 'billing_state'], ['Billing Country', 'billing_country'],
+  ['Billing Code', 'billing_code'], ['Billing Fax', 'billing_fax'], ['Billing Phone', 'billing_phone'],
+  ['TDS Name', 'tds_name'], ['TDS Section Code', 'tds_section_code'], ['TDS Percentage', 'tds_percentage'],
+  ['Bank Name', 'bank_name'], ['Bank Account Number', 'bank_account_number'], ['Beneficiary', 'beneficiary'],
+  ['IFSC Number', 'ifsc'], ['MSME Registration number', 'msme_number'], ['MSME registration type', 'msme_type'],
+].map(([header, key]) => ({ header, key }));

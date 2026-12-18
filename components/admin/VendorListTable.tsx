@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
-import { AdminDataTable, type DataTableColumn } from './AdminDataTable';
+import { AdminDataTable, type DataTableColumn, type ExportColumn } from './AdminDataTable';
 import { formatAdminDate } from '@/lib/adminDate';
-import type { Vendor } from '@/lib/vendorFields';
+import { VENDOR_TEMPLATE_COLUMNS, type Vendor } from '@/lib/vendorFields';
 
 const muted = (value: string | undefined) => <span className="text-xs text-slate-500">{value || '—'}</span>;
 
@@ -49,6 +49,15 @@ const columns: DataTableColumn<Vendor>[] = [
   },
 ];
 
+// Every field of the vendor master template, plus who and when.
+const exportColumns: ExportColumn<Vendor>[] = [
+  { header: 'S. No', value: (v) => v.id },
+  ...VENDOR_TEMPLATE_COLUMNS.map(({ header, key }) => ({ header, value: (v: Vendor) => v.fields[key] ?? '' })),
+  { header: 'Vendor Category', value: (v) => v.category },
+  { header: 'Vendor Category Code', value: (v) => v.category_code },
+  { header: 'Registered On', value: (v) => formatAdminDate(v.created_at) },
+];
+
 export function VendorListTable({ vendors }: { vendors: Vendor[] }) {
   return (
     <AdminDataTable
@@ -56,6 +65,7 @@ export function VendorListTable({ vendors }: { vendors: Vendor[] }) {
       rows={vendors}
       getRowKey={(v) => v.id}
       exportFileName="vendors"
+      exportColumns={exportColumns}
       emptyMessage="No vendors have registered yet."
     />
   );

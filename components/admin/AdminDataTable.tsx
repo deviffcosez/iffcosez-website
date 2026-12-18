@@ -25,18 +25,28 @@ export interface DataTableColumn<T> {
 
 const text = (value: unknown) => (value == null ? '' : String(value));
 
+// A column of an export that is not the same as a column on screen.
+export interface ExportColumn<T> {
+  header: string;
+  value: (row: T) => string | number | null | undefined;
+}
+
 export function AdminDataTable<T>({
   columns,
   rows,
   getRowKey,
   exportFileName = 'export',
   emptyMessage = 'No records found.',
+  exportColumns,
 }: {
   columns: DataTableColumn<T>[];
   rows: T[];
   getRowKey: (row: T) => string | number;
   exportFileName?: string;
   emptyMessage?: string;
+  // When given, both downloads hold these columns (for every row that matches
+  // the search and filters) instead of just the ones on screen.
+  exportColumns?: ExportColumn<T>[];
 }) {
   const searchParams = useSearchParams();
   const data = columns.filter((c) => c.key !== 'actions');
@@ -90,7 +100,8 @@ export function AdminDataTable<T>({
   }));
 
   // Exports hold every row that matches, in the columns on screen.
-  const shownColumns = (keys: string[]) => keys.flatMap((key) => data.filter((c) => c.key === key));
+  const shownColumns = (keys: string[]): ExportColumn<T>[] =>
+    exportColumns ?? keys.flatMap((key) => data.filter((c) => c.key === key)).map((c) => ({ header: c.header, value: c.accessor as ExportColumn<T>['value'] }));
 
   async function exportExcel(keys: string[]) {
     const XLSX = await import('xlsx');
@@ -100,7 +111,7 @@ export function AdminDataTable<T>({
       // Only real numbers become numbers, so phone numbers stay as typed.
       ...result.all.map((row) =>
         shown.map((c) => {
-          const value = c.accessor(row);
+          const value = c.value(row);
           return typeof value === 'number' ? value : text(value);
         })
       ),
@@ -128,7 +139,7 @@ export function AdminDataTable<T>({
           onSelect: (keys) =>
             downloadCsv(
               exportFileName,
-              shownColumns(keys).map((c) => ({ header: c.header, value: (row: T) => text(c.accessor(row)) })),
+              shownColumns(keys).map((c) => ({ header: c.header, value: (row: T) => text(c.value(row)) })),
               result.all
             ),
         },
