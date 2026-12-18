@@ -8,7 +8,7 @@ export default function CtaBand({ showOpportunities = true }: { showOpportunitie
           <span className="eyebrow">Invest with IKSEZ</span>
           <h2>Ready to set up at IFFCO Kisan SEZ?</h2>
           <p>
-            Duty free imports, zero rated GST on supplies to SEZ units, assured power and water,
+            Duty free imports, zero rated GST on supplies to SEZ units, readily available power and water,
             and a notified multi&#8209;product SEZ on NH&#8209;16 with 8&nbsp;km frontage.
           </p>
           <div className="flex">
