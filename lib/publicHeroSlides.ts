@@ -28,7 +28,7 @@ export interface AdminHeroSlideRow extends HeroSlideRow {
 // published (or the fetch fails), so the home page never loses its banner.
 export const DEFAULT_HERO_SLIDE: HeroSlideRow = {
   id: 0,
-  image_url: '/images/hero-building.jpg',
+  image_url: '/images/hero-banner-1.jpeg',
   image_alt: null,
   eyebrow: 'A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area',
   title: 'Your Gateway to Industrial Excellence',
