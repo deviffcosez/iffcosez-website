@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath, revalidateTag } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { callRpc } from '@/lib/supabase/rpc';
@@ -8,7 +8,8 @@ import type { AdminHeroSlideRow } from '@/lib/publicHeroSlides';
 
 function bustHome() {
   revalidatePath('/admin/hero-slides');
-  revalidateTag('hero-slide-list', 'max');
+  // updateTag expires the slide list now, so the next visit shows the change (revalidateTag would serve the old list once first).
+  updateTag('hero-slide-list');
   // Marketing routes live under app/(marketing)/[lang]/ (see highlights/actions.ts).
   revalidatePath('/[lang]', 'page');
 }
