@@ -406,6 +406,22 @@
   .hero { --hero-img: image-set(url("/images/hero-building-640.avif") type("image/avif"), url("/images/hero-building-640.webp") type("image/webp"), url("/images/hero-building.jpg") type("image/jpeg")); }
 }
 .hero .container { position: relative; z-index: 1; }
+
+/* Admin-managed slides (components/HeroBanner.tsx): photos fill the section,
+   the same navy-to-clear gradient as before sits on top, text above both. */
+.hero--slides { isolation: isolate; background: var(--color-navy); }
+.hero__bgs { position: absolute; inset: 0; z-index: 0; }
+.hero__bg { object-fit: cover; object-position: center 20%; opacity: 0; transition: opacity 1.3s var(--ease-out); }
+.hero__bg.is-active { opacity: 1; }
+.hero--slides::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-navy) 88%, transparent), color-mix(in srgb, var(--color-navy) 55%, transparent) 43%, color-mix(in srgb, var(--color-navy) 8%, transparent) 75%);
+}
+.hero--slides .container { z-index: 2; }
+.hero--slides .hero__content { animation: hero-content-in .7s var(--ease-out); }
+.hero--slides .hero__dots { z-index: 3; right: 16px; bottom: 12px; }
+@keyframes hero-content-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero--slides .hero__content { animation: none; } .hero__bg { transition: none; } }
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 350px;

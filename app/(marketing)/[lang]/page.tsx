@@ -6,6 +6,8 @@ import StrategicLocation from "@/components/StrategicLocation";
 import ConnectivityLocation from "@/components/ConnectivityLocation";
 import CtaBand from "@/components/CtaBand";
 import HomeHighlights from "@/components/HomeHighlights";
+import HeroBanner from "@/components/HeroBanner";
+import { getHeroSlides } from "@/lib/publicHeroSlides";
 import { chairman, directors, managingDirector } from "@/lib/leadership";
 import { getPublicMediaList } from "@/lib/publicMedia";
 import { COMPANY_LOGO_TAG } from "@/lib/mediaTypes";
@@ -21,6 +23,7 @@ const FIRST_PARTY_API_KEY = process.env.NEXT_PUBLIC_IKSEZ_PUBLISHABLE_KEY;
 
 
 export default async function Home() {
+  const heroSlides = await getHeroSlides();
   const { data: customerLogos } = await getPublicMediaList({
     apiKey: FIRST_PARTY_API_KEY,
     tag: COMPANY_LOGO_TAG,
@@ -29,38 +32,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* Preloaded as the LCP element — React 19 hoists these into <head>, so
-          the browser fetches the hero before it parses the CSS that uses it as
-          a background. Same files and breakpoint as .hero in components.css;
-          a browser without AVIF skips these and the CSS picks WebP/JPG. */}
-      <link rel="preload" as="image" href="/images/hero-building-640.avif" type="image/avif" media="(max-width: 828px)" fetchPriority="high" />
-      <link rel="preload" as="image" href="/images/hero-building.avif" type="image/avif" media="(min-width: 829px)" fetchPriority="high" />
-
       {/* ================= HERO ================= */}
-      <section className="hero">
-        <div className="container">
-          <div className="hero__grid">
-            <div className="hero__content">
-              <span className="hero__eyebrow">
-                <span className="dot"></span> A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area
-              </span>
-              <h1>Your Gateway to Industrial Excellence</h1>
-              <p className="hero__text">
-                A Strategic Industrial Destination Backed by IFFCO&apos;s Cooperative Legacy
-              </p>
-              <div className="hero__actions">
-                <Link className="btn btn--green btn--lg" href="/business-opportunities/">
-                  Business Opportunities
-                </Link>
-                <Link className="btn btn--outline btn--lg" href="/about-us/">
-                  About IKSEZ
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <HeroBanner slides={heroSlides} />
 
       {/* ================= ABOUT + STATS ================= */}
       <section id="about" className="home-about">
