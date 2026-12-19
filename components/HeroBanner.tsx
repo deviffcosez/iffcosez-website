@@ -47,7 +47,7 @@ export default function HeroBanner({ slides }: { slides: HeroSlideRow[] }) {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="hero__bgs">
-        {slides.map((slide, i) => (
+        {slides.map((slide, i) => slide.image_url && (
           <Image
             key={slide.id}
             src={slide.image_url}

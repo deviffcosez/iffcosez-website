@@ -12,6 +12,7 @@ import {
   setHeroSlidePublished,
 } from '@/app/admin/(protected)/hero-slides/actions';
 import { createClient } from '@/lib/supabase/client';
+import { resolveMediaUrl } from '@/lib/mediaUrl';
 import type { AdminHeroSlideRow } from '@/lib/publicHeroSlides';
 
 const BUCKET = 'website-media';
@@ -96,7 +97,7 @@ export function HeroSlideListTable({ slides }: { slides: AdminHeroSlideRow[] }) 
           setError(`"${file.name}": ${upErr.message}`);
           break;
         }
-        urls.push(supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl);
+        urls.push(path);
       }
       if (urls.length > 0) {
         const res = await addHeroSlides(urls);
@@ -175,7 +176,7 @@ export function HeroSlideListTable({ slides }: { slides: AdminHeroSlideRow[] }) 
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={slide.image_url}
+                src={resolveMediaUrl(slide.image_url)}
                 alt=""
                 className="w-28 h-14 shrink-0 object-cover rounded-md border border-slate-200 dark:border-slate-800"
               />

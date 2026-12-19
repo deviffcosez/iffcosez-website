@@ -4,6 +4,7 @@ import { useActionState, useRef, useState } from 'react';
 import { Images, Loader2, Upload, X } from 'lucide-react';
 import { saveHeroSlide } from '@/app/admin/(protected)/hero-slides/actions';
 import { createClient } from '@/lib/supabase/client';
+import { resolveMediaUrl } from '@/lib/mediaUrl';
 import type { AdminHeroSlideRow } from '@/lib/publicHeroSlides';
 import { AdminPageHeader } from './AdminPageHeader';
 import { CollapsibleSection } from './CollapsibleSection';
@@ -45,7 +46,7 @@ export function HeroSlideForm({ slide }: { slide?: AdminHeroSlideRow }) {
           .from(BUCKET)
           .upload(path, file, { cacheControl: '31536000', upsert: false });
         if (error) setUploadError(error.message);
-        else setImageUrl(supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl);
+        else setImageUrl(path);
       } finally {
         setUploading(false);
       }
@@ -90,7 +91,7 @@ export function HeroSlideForm({ slide }: { slide?: AdminHeroSlideRow }) {
                   id="image_url"
                   name="image_url"
                   required
-                  placeholder="Upload, or paste a URL / site path like /images/photo.jpg"
+                  placeholder="Upload an image (or paste a URL / site path like /images/photo.jpg)"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   className={inputCls}
@@ -119,7 +120,7 @@ export function HeroSlideForm({ slide }: { slide?: AdminHeroSlideRow }) {
               {imageUrl && (
                 <div className="relative w-72 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imageUrl} alt="Preview" className="w-full h-auto block" />
+                  <img src={resolveMediaUrl(imageUrl)} alt="Preview" className="w-full h-auto block" />
                   <button
                     type="button"
                     onClick={() => setImageUrl('')}

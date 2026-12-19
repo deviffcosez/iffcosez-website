@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
+import { resolveMediaUrl } from '@/lib/mediaUrl';
 
 // Row shape returned by fn_list_public_website_hero_slides.
 export interface HeroSlideRow {
@@ -28,7 +29,7 @@ export interface AdminHeroSlideRow extends HeroSlideRow {
 // published (or the fetch fails), so the home page never loses its banner.
 export const DEFAULT_HERO_SLIDE: HeroSlideRow = {
   id: 0,
-  image_url: '/images/hero-banner-1.jpeg',
+  image_url: '', // no photo: plain navy background
   image_alt: null,
   eyebrow: 'A Industrial Park With Notified Multi Product SEZ and Domestic Tariff area',
   title: 'Your Gateway to Industrial Excellence',
@@ -59,7 +60,9 @@ const fetchHeroSlides = unstable_cache(
 export async function getHeroSlides(): Promise<HeroSlideRow[]> {
   try {
     const slides = await fetchHeroSlides();
-    return slides.length > 0 ? slides : [DEFAULT_HERO_SLIDE];
+    return slides.length > 0
+      ? slides.map((slide) => ({ ...slide, image_url: resolveMediaUrl(slide.image_url) }))
+      : [DEFAULT_HERO_SLIDE];
   } catch {
     return [DEFAULT_HERO_SLIDE];
   }
