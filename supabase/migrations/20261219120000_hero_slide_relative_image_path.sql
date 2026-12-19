@@ -7,8 +7,6 @@ Description : Home banner images are now stored as a path inside the website-med
 
               - fn_save_website_hero_slide: image check relaxed to "no spaces"
               - existing slides: full website-media URLs are shortened to the bucket path
-              - the seeded slide that pointed at /images/hero-banner-1.jpeg is removed (that
-                file is deleted from the repo; the photo now lives in Storage)
 ============================================================================================
 */
 
@@ -127,7 +125,3 @@ UPDATE public.website_hero_slides
 SET image_url = regexp_replace(image_url, '^https?://[^/]+/storage/v1/object/public/website-media/', ''),
     updated_at = now()
 WHERE image_url ~ '^https?://[^/]+/storage/v1/object/public/website-media/';
-
-UPDATE public.website_hero_slides
-SET is_active = false, updated_at = now()
-WHERE image_url = '/images/hero-banner-1.jpeg' AND is_active;
